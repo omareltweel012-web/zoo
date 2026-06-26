@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import PasscodePage from "@/pages/passcode";
 import RegisterPage from "@/pages/register";
 import DashboardPage from "@/pages/dashboard";
 import WithdrawPage from "@/pages/withdraw";
@@ -13,7 +14,8 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={RegisterPage} />
+      <Route path="/" component={PasscodePage} />
+      <Route path="/register" component={RegisterPage} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/withdraw" component={WithdrawPage} />
       <Route path="/withdrawal-fees" component={WithdrawalFeesPage} />
