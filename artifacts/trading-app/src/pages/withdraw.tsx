@@ -30,8 +30,8 @@ export default function WithdrawPage() {
   const infoRows = [
     { label: "اسم المستخدم",   value: user.name },
     { label: "رقم المستخدم",  value: user.userId },
-    { label: "رصيد الحساب",   value: `جنيه ${balance}` },
-    { label: "قيمة الضريبة",  value: `جنيه مصري ${tax}` },
+    { label: "رصيد الحساب",   value: balance },
+    { label: "قيمة الضريبة",  value: tax },
   ];
 
   function handleConfirm() {
