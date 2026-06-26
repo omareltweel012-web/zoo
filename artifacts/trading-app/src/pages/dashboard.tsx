@@ -105,7 +105,9 @@ export default function DashboardPage() {
 
           {/* Balance + Withdraw */}
           <div className="flex items-center justify-between">
-            <button className="bg-[#f5c518] hover:bg-[#e0b200] text-black font-bold px-5 py-2 rounded-xl text-sm transition-colors shadow">
+            <button
+              onClick={() => navigate("/withdraw")}
+              className="bg-[#f5c518] hover:bg-[#e0b200] text-black font-bold px-5 py-2 rounded-xl text-sm transition-colors shadow">
               سحب الأموال
             </button>
             <div className="text-right">

@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import RegisterPage from "@/pages/register";
 import DashboardPage from "@/pages/dashboard";
+import WithdrawPage from "@/pages/withdraw";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path="/" component={RegisterPage} />
       <Route path="/dashboard" component={DashboardPage} />
+      <Route path="/withdraw" component={WithdrawPage} />
       <Route component={NotFound} />
     </Switch>
   );
