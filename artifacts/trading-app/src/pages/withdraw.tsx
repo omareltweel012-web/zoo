@@ -138,9 +138,10 @@ export default function WithdrawPage() {
           </div>
 
           {/* Selected method bar */}
-          <div className="flex items-center justify-center px-4 py-3"
-            style={{ background: "#f5c518" }}>
-            <span className="font-bold text-sm tracking-wide" style={{ color: "#0d1117" }}>
+          <div className="flex items-center justify-center px-4 py-3 transition-all duration-300"
+            style={{ background: paymentMethods[selectedMethod].bg }}>
+            <span className="font-bold text-sm tracking-wide transition-all duration-300"
+              style={{ color: paymentMethods[selectedMethod].text }}>
               محفظة {paymentMethods[selectedMethod].label}
             </span>
           </div>
