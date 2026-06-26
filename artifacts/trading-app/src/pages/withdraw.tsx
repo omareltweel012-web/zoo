@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ChevronDown } from "lucide-react";
 
 interface UserData {
   name: string;
@@ -10,11 +10,20 @@ interface UserData {
   userId: string;
 }
 
+const paymentMethods = [
+  { name: "Etisalat\nCash", bg: "#4caf50", text: "#fff", short: "إتصالات" },
+  { name: "WePay",          bg: "#7c3aed", text: "#fff", short: "WePay"   },
+  { name: "Fawry",          bg: "#1a1a2e", text: "#fff", short: "فوري"    },
+  { name: "Vodafone",       bg: "#e53935", text: "#fff", short: "فودافون" },
+  { name: "Orange\nMoney",  bg: "#f57c00", text: "#fff", short: "أورنج"   },
+];
+
 export default function WithdrawPage() {
   const [, navigate] = useLocation();
   const [user, setUser] = useState<UserData | null>(null);
   const [amount, setAmount] = useState("");
   const [focused, setFocused] = useState(false);
+  const [selectedMethod, setSelectedMethod] = useState(0);
 
   useEffect(() => {
     const stored = localStorage.getItem("userData");
@@ -25,13 +34,13 @@ export default function WithdrawPage() {
   if (!user) return null;
 
   const balance = parseFloat(user.balance || "0").toFixed(2);
-  const tax = parseFloat(user.tax || "0").toFixed(2);
+  const tax     = parseFloat(user.tax     || "0").toFixed(2);
 
   const infoRows = [
-    { label: "اسم المستخدم",   value: user.name },
-    { label: "رقم المستخدم",  value: user.userId },
-    { label: "رصيد الحساب",   value: balance },
-    { label: "قيمة الضريبة",  value: tax },
+    { label: "اسم المستخدم",  value: user.name   },
+    { label: "رقم المستخدم", value: user.userId  },
+    { label: "رصيد الحساب",  value: balance      },
+    { label: "قيمة الضريبة", value: tax          },
   ];
 
   function handleConfirm() {
@@ -41,10 +50,8 @@ export default function WithdrawPage() {
   }
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ background: "#0d1117", direction: "rtl" }}
-    >
+    <div className="min-h-screen flex flex-col" style={{ background: "#0d1117", direction: "rtl" }}>
+
       {/* Header */}
       <div className="flex items-center justify-between px-4 pt-6 pb-4">
         <button
@@ -59,61 +66,97 @@ export default function WithdrawPage() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-4 pt-4 flex flex-col gap-4">
+      <div className="flex-1 px-4 pt-2 flex flex-col gap-3 pb-6">
 
         {/* Info cards */}
         {infoRows.map((row) => (
-          <div
-            key={row.label}
+          <div key={row.label}
             className="flex items-center justify-between px-4 py-3.5 rounded-2xl"
-            style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}
-          >
-            <span className="font-semibold text-sm" style={{ color: "#ffffff" }}>
-              {row.value}
-            </span>
-            <span className="text-sm" style={{ color: "#6b7a99" }}>
-              :{row.label}
-            </span>
+            style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}>
+            <span className="font-semibold text-sm" style={{ color: "#ffffff" }}>{row.value}</span>
+            <span className="text-sm" style={{ color: "#6b7a99" }}>:{row.label}</span>
           </div>
         ))}
 
-        {/* Amount input */}
-        <div className="mt-2">
-          <input
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            placeholder="اكتب المبلغ هنا..."
-            type="number"
-            step="0.01"
-            className="w-full rounded-2xl px-5 py-4 text-center text-base outline-none transition-all"
-            style={{
-              background: "#161d2e",
-              border: focused ? "1.5px solid #4f7ef8" : "1.5px solid #1e2a3a",
-              color: amount ? "#ffffff" : "#6b7a99",
-              boxShadow: focused ? "0 0 0 3px rgba(79,126,248,0.10)" : "none",
-            }}
-          />
+        {/* Payment methods section */}
+        <div className="rounded-2xl overflow-hidden mt-1"
+          style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}>
+
+          {/* Dropdown label */}
+          <div className="flex items-center justify-between px-4 py-3"
+            style={{ borderBottom: "1px solid #1e2a3a" }}>
+            <ChevronDown className="w-4 h-4" style={{ color: "#6b7a99" }} />
+            <span className="text-xs font-medium" style={{ color: "#a0aec0" }}>
+              محفظة إلكترونية - فودافون كاش - أورنج كاش - اتصالات
+            </span>
+          </div>
+
+          {/* Method icons */}
+          <div className="flex items-center justify-around px-4 py-4"
+            style={{ borderBottom: "1px solid #1e2a3a" }}>
+            {paymentMethods.map((m, i) => (
+              <button key={m.short} onClick={() => setSelectedMethod(i)}
+                className="flex flex-col items-center gap-1">
+                <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all"
+                  style={{
+                    background: m.bg,
+                    border: selectedMethod === i ? "2.5px solid #f5c518" : "2.5px solid transparent",
+                    boxShadow: selectedMethod === i ? "0 0 10px rgba(245,197,24,0.4)" : "none",
+                  }}>
+                  <span className="text-white font-bold text-xs text-center leading-tight whitespace-pre-line">
+                    {m.name}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Amount input */}
+          <div className="px-4 py-3" style={{ borderBottom: "1px solid #1e2a3a" }}>
+            <input
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              placeholder="اكتب المبلغ هنا..."
+              type="number"
+              step="0.01"
+              className="w-full rounded-xl px-4 py-3 text-center text-base outline-none transition-all"
+              style={{
+                background: "#0d1117",
+                border: focused ? "1.5px solid #4f7ef8" : "1.5px solid #222e47",
+                color: amount ? "#ffffff" : "#6b7a99",
+                boxShadow: focused ? "0 0 0 3px rgba(79,126,248,0.10)" : "none",
+              }}
+            />
+          </div>
+
+          {/* Exchange rate bar */}
+          <div className="flex items-center justify-center px-4 py-3"
+            style={{ background: "linear-gradient(90deg, #6d28d9 0%, #7c3aed 100%)" }}>
+            <span className="font-bold text-white text-sm tracking-wide">
+              1 USD = 52.98 EGP
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Confirm button */}
-      <div className="px-4 pb-10 pt-6">
+      <div className="px-4 pb-10 pt-2">
         <button
-            onClick={handleConfirm}
-            disabled={!amount}
-            className="w-full py-4 rounded-2xl font-bold text-base transition-all"
-            style={{
-              background: amount ? "#f5c518" : "#1e2a3a",
-              color: amount ? "#0d1117" : "#3a4a6a",
-              border: "none",
-              boxShadow: amount ? "0 4px 18px rgba(245,197,24,0.25)" : "none",
-              cursor: amount ? "pointer" : "not-allowed",
-            }}
-          >
-            تأكيد
-          </button>
+          onClick={handleConfirm}
+          disabled={!amount}
+          className="w-full py-4 rounded-2xl font-bold text-base transition-all"
+          style={{
+            background: amount ? "#f5c518" : "#1e2a3a",
+            color: amount ? "#0d1117" : "#3a4a6a",
+            border: "none",
+            boxShadow: amount ? "0 4px 18px rgba(245,197,24,0.25)" : "none",
+            cursor: amount ? "pointer" : "not-allowed",
+          }}
+        >
+          تأكيد
+        </button>
       </div>
     </div>
   );
