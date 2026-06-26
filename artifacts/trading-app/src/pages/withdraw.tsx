@@ -149,17 +149,19 @@ export default function WithdrawPage() {
       </div>
 
       {/* Confirm button */}
-      <div className="px-4 pb-10 pt-2">
+      <div className="flex justify-center pb-8 pt-1">
         <button
           onClick={handleConfirm}
           disabled={!amount}
-          className="w-full py-4 rounded-2xl font-bold text-base transition-all"
+          className="rounded-xl font-bold text-sm transition-all"
           style={{
             background: amount ? "#f5c518" : "#1e2a3a",
             color: amount ? "#0d1117" : "#3a4a6a",
             border: "none",
-            boxShadow: amount ? "0 4px 18px rgba(245,197,24,0.25)" : "none",
+            boxShadow: amount ? "0 4px 14px rgba(245,197,24,0.25)" : "none",
             cursor: amount ? "pointer" : "not-allowed",
+            width: "50%",
+            padding: "10px 0",
           }}
         >
           تأكيد
