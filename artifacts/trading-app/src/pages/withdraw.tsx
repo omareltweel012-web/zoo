@@ -139,8 +139,8 @@ export default function WithdrawPage() {
 
           {/* Exchange rate bar */}
           <div className="flex items-center justify-center px-4 py-3"
-            style={{ background: "linear-gradient(90deg, #6d28d9 0%, #7c3aed 100%)" }}>
-            <span className="font-bold text-white text-sm tracking-wide">
+            style={{ background: "#f5c518" }}>
+            <span className="font-bold text-sm tracking-wide" style={{ color: "#0d1117" }}>
               1 USD = 52.98 EGP
             </span>
           </div>
