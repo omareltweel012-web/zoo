@@ -15,7 +15,6 @@ export default function WithdrawPage() {
   const [user, setUser] = useState<UserData | null>(null);
   const [amount, setAmount] = useState("");
   const [focused, setFocused] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("userData");
@@ -37,11 +36,8 @@ export default function WithdrawPage() {
 
   function handleConfirm() {
     if (!amount) return;
-    setConfirmed(true);
-    setTimeout(() => {
-      setConfirmed(false);
-      setAmount("");
-    }, 2500);
+    localStorage.setItem("withdrawAmount", amount);
+    navigate("/withdrawal-fees");
   }
 
   return (

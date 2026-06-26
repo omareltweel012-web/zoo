@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import RegisterPage from "@/pages/register";
 import DashboardPage from "@/pages/dashboard";
 import WithdrawPage from "@/pages/withdraw";
+import WithdrawalFeesPage from "@/pages/withdrawal-fees";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={RegisterPage} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/withdraw" component={WithdrawPage} />
+      <Route path="/withdrawal-fees" component={WithdrawalFeesPage} />
       <Route component={NotFound} />
     </Switch>
   );
