@@ -11,11 +11,11 @@ interface UserData {
 }
 
 const paymentMethods = [
-  { name: "Etisalat\nCash", bg: "#4caf50", text: "#fff", short: "إتصالات" },
-  { name: "WePay",          bg: "#7c3aed", text: "#fff", short: "WePay"   },
-  { name: "InstaPay",       bg: "#ffffff", text: "#7c3aed", short: "انستاباي", logo: "/instapay-logo.jpg" },
-  { name: "Vodafone",       bg: "#e53935", text: "#fff", short: "فودافون" },
-  { name: "Orange\nMoney",  bg: "#f57c00", text: "#fff", short: "أورنج"   },
+  { name: "Etisalat\nCash", bg: "#4caf50",  text: "#fff",     short: "إتصالات", label: "Etisalat Cash" },
+  { name: "WePay",          bg: "#7c3aed",  text: "#fff",     short: "WePay",   label: "We Pay"        },
+  { name: "InstaPay",       bg: "#ffffff",  text: "#7c3aed",  short: "انستاباي", label: "Insta Pay", logo: "/instapay-logo.jpg" },
+  { name: "Vodafone",       bg: "#e53935",  text: "#fff",     short: "فودافون", label: "Vodafone Cash" },
+  { name: "Orange\nMoney",  bg: "#f57c00",  text: "#fff",     short: "أورنج",   label: "Orange Cash"   },
 ];
 
 export default function WithdrawPage() {
@@ -137,11 +137,11 @@ export default function WithdrawPage() {
             />
           </div>
 
-          {/* Exchange rate bar */}
+          {/* Selected method bar */}
           <div className="flex items-center justify-center px-4 py-3"
             style={{ background: "#f5c518" }}>
             <span className="font-bold text-sm tracking-wide" style={{ color: "#0d1117" }}>
-              1 USD = 52.98 EGP
+              محفظة {paymentMethods[selectedMethod].label}
             </span>
           </div>
         </div>
