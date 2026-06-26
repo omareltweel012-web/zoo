@@ -100,15 +100,7 @@ export default function WithdrawPage() {
 
       {/* Confirm button */}
       <div className="px-4 pb-10 pt-6">
-        {confirmed ? (
-          <div
-            className="w-full py-4 rounded-2xl text-center font-bold text-base"
-            style={{ background: "#1a3a20", color: "#4ade80", border: "1.5px solid #22543d" }}
-          >
-            ✓ تم إرسال طلب السحب بنجاح
-          </div>
-        ) : (
-          <button
+        <button
             onClick={handleConfirm}
             disabled={!amount}
             className="w-full py-4 rounded-2xl font-bold text-base transition-all"
@@ -122,7 +114,6 @@ export default function WithdrawPage() {
           >
             تأكيد
           </button>
-        )}
       </div>
     </div>
   );
