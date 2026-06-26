@@ -63,19 +63,37 @@ export default function WithdrawalFeesPage() {
         </div>
 
         {/* Title */}
-        <h2 className="text-xl font-bold mb-3 text-center" style={{ color: "#ffffff" }}>
+        <h2 className="text-xl font-bold mb-5 text-center" style={{ color: "#ffffff" }}>
           جاري معالجة الطلب
         </h2>
 
-        {/* Description */}
-        <p className="text-sm text-center leading-relaxed mb-8 px-2"
-          style={{ color: "#6b7a99", maxWidth: 320 }}>
-          جاري العمل على طلب سحب مبلغ{" "}
-          <span style={{ color: "#f5c518", fontWeight: 700 }}>{withdrawAmount} ج.م</span>{" "}
-          الخاص بكم. لقد وصلنا إلى المرحلة النهائية من إجراءات التحقق الفني المطلوبة
-          لتنشيط المحفظة. يرجى المتابعة معنا لإنهاء الخطوات الأخيرة وضمان إتمام
-          التحويل بنجاح.
-        </p>
+        {/* Description block */}
+        <div className="w-full mb-8 flex flex-col gap-3">
+          {/* Line 1 */}
+          <div className="rounded-xl px-4 py-3 text-center"
+            style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}>
+            <span style={{ color: "#a0aec0", fontSize: 14 }}>لإتمام سحب مبلغ </span>
+            <span style={{ color: "#f5c518", fontWeight: 700, fontSize: 15 }}>{withdrawAmount} ج.م</span>
+          </div>
+
+          {/* Line 2 */}
+          <div className="rounded-xl px-4 py-3 text-center"
+            style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}>
+            <span style={{ color: "#a0aec0", fontSize: 14 }}>برجاء </span>
+            <span style={{ color: "#4f7ef8", fontWeight: 700, fontSize: 14 }}>دفع الضريبة أولاً</span>
+            <span style={{ color: "#a0aec0", fontSize: 14 }}> لتأكيد عملية السحب</span>
+          </div>
+
+          {/* Warning line */}
+          <div className="rounded-xl px-4 py-3 text-center flex items-start gap-2"
+            style={{ background: "#1c1208", border: "1px solid #f5c51840" }}>
+            <span style={{ color: "#f5c518", fontSize: 16, marginTop: 1 }}>⚠️</span>
+            <span style={{ color: "#c9a227", fontSize: 13, lineHeight: 1.6, textAlign: "right" }}>
+              <span style={{ color: "#f5c518", fontWeight: 700 }}>تنبيه: </span>
+              لن يصل مبلغ السحب إذا لم يتم دفع الضريبة المطلوبة
+            </span>
+          </div>
+        </div>
 
         {/* Info card */}
         <div className="w-full rounded-2xl overflow-hidden"
