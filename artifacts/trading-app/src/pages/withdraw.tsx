@@ -58,6 +58,14 @@ export default function WithdrawPage() {
         <div className="w-9" />
       </div>
 
+      {/* Logo */}
+      <div className="flex justify-center pt-5 pb-2">
+        <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg"
+          style={{ border: "2px solid #1e2a3a" }}>
+          <img src="/bm-wallet-logo.png" alt="BM Wallet" className="w-full h-full object-cover" />
+        </div>
+      </div>
+
       {/* Content */}
       <div className="flex-1 px-4 pt-4 flex flex-col gap-4">
 
