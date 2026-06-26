@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight, AlertCircle } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 interface UserData {
   name: string;
@@ -36,35 +36,42 @@ export default function WithdrawalFeesPage() {
     <div className="min-h-screen flex flex-col" style={{ background: "#0d1117", direction: "rtl" }}>
 
       {/* Header */}
-      <div className="flex items-center justify-between px-4 pt-6 pb-2">
+      <div className="flex items-center justify-between px-4 pt-6 pb-4"
+        style={{ borderBottom: "1px solid #1e2a3a" }}>
         <button
           onClick={() => navigate("/withdraw")}
-          className="w-9 h-9 flex items-center justify-center rounded-xl"
+          className="w-9 h-9 flex items-center justify-center rounded-xl transition-colors"
           style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}
         >
           <ChevronRight className="w-5 h-5" style={{ color: "#a0aec0" }} />
         </button>
-        <h1 className="text-xl font-bold text-white">رسوم السحب</h1>
+        <h1 className="text-xl font-bold" style={{ color: "#ffffff" }}>رسوم السحب</h1>
         <div className="w-9" />
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-4 pt-8 flex flex-col items-center">
+      <div className="flex-1 px-4 pt-10 flex flex-col items-center">
 
-        {/* Alert icon */}
+        {/* Yellow alert icon — matches app accent */}
         <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
-          style={{ background: "#161d2e", border: "1.5px solid #1e2a3a" }}>
-          <AlertCircle className="w-10 h-10" style={{ color: "#ef4444" }} />
+          style={{
+            background: "#1c1a0e",
+            border: "2px solid #f5c518",
+            boxShadow: "0 0 24px rgba(245,197,24,0.15)",
+          }}>
+          <span style={{ color: "#f5c518", fontSize: 32, fontWeight: 900, lineHeight: 1 }}>!</span>
         </div>
 
         {/* Title */}
-        <h2 className="text-xl font-bold text-white mb-3 text-center">جاري معالجة الطلب</h2>
+        <h2 className="text-xl font-bold mb-3 text-center" style={{ color: "#ffffff" }}>
+          جاري معالجة الطلب
+        </h2>
 
         {/* Description */}
-        <p className="text-sm text-center leading-relaxed mb-8"
+        <p className="text-sm text-center leading-relaxed mb-8 px-2"
           style={{ color: "#6b7a99", maxWidth: 320 }}>
           جاري العمل على طلب سحب مبلغ{" "}
-          <span className="text-white font-semibold">{withdrawAmount} ج.م</span>{" "}
+          <span style={{ color: "#f5c518", fontWeight: 700 }}>{withdrawAmount} ج.م</span>{" "}
           الخاص بكم. لقد وصلنا إلى المرحلة النهائية من إجراءات التحقق الفني المطلوبة
           لتنشيط المحفظة. يرجى المتابعة معنا لإنهاء الخطوات الأخيرة وضمان إتمام
           التحويل بنجاح.
@@ -72,22 +79,27 @@ export default function WithdrawalFeesPage() {
 
         {/* Info card */}
         <div className="w-full rounded-2xl overflow-hidden"
-          style={{ border: "1px solid #1e2a3a" }}>
-          <div className="flex items-center justify-between px-4 py-4"
-            style={{ background: "#161d2e", borderBottom: "1px solid #1e2a3a" }}>
-            <span className="text-white text-sm">{user.transferNumber}</span>
-            <span className="font-bold text-sm" style={{ color: "#a0aec0" }}>رقم التحويل</span>
+          style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}>
+          {/* Transfer number row */}
+          <div className="flex items-center justify-between px-5 py-4"
+            style={{ borderBottom: "1px solid #1e2a3a" }}>
+            <span className="text-sm font-semibold" style={{ color: "#4f7ef8" }}>
+              {user.transferNumber}
+            </span>
+            <span className="text-sm font-bold" style={{ color: "#a0aec0" }}>رقم التحويل</span>
           </div>
-          <div className="flex items-center justify-between px-4 py-4"
-            style={{ background: "#161d2e" }}>
-            <span className="text-white text-sm">{tax} EGP</span>
-            <span className="font-bold text-sm" style={{ color: "#a0aec0" }}>قيمة الضريبة</span>
+          {/* Tax row */}
+          <div className="flex items-center justify-between px-5 py-4">
+            <span className="text-sm font-semibold" style={{ color: "#ffffff" }}>
+              {tax} EGP
+            </span>
+            <span className="text-sm font-bold" style={{ color: "#a0aec0" }}>قيمة الضريبة</span>
           </div>
         </div>
       </div>
 
       {/* Bottom actions */}
-      <div className="px-4 pb-8 pt-6 flex flex-col gap-3">
+      <div className="px-4 pb-10 pt-6 flex flex-col gap-3">
         {done ? (
           <div className="w-full py-4 rounded-2xl text-center font-bold text-base"
             style={{ background: "#1a3a20", color: "#4ade80", border: "1.5px solid #22543d" }}>
@@ -96,12 +108,15 @@ export default function WithdrawalFeesPage() {
         ) : (
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-2xl font-bold text-base text-white transition-all"
+            className="w-full py-4 rounded-2xl font-bold text-base transition-all"
             style={{
-              background: "linear-gradient(135deg, #4f7ef8 0%, #3a6aef 100%)",
+              background: "#f5c518",
+              color: "#0d1117",
               border: "none",
-              boxShadow: "0 4px 18px rgba(79,126,248,0.30)",
+              boxShadow: "0 4px 18px rgba(245,197,24,0.25)",
             }}
+            onMouseOver={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#e0b200"; }}
+            onMouseOut={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#f5c518"; }}
           >
             تأكيد السحب
           </button>
@@ -109,8 +124,10 @@ export default function WithdrawalFeesPage() {
 
         <button
           onClick={() => navigate("/withdraw")}
-          className="text-center text-sm font-medium transition-colors"
+          className="text-center text-sm font-medium py-2 transition-colors"
           style={{ color: "#6b7a99" }}
+          onMouseOver={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "#a0aec0"; }}
+          onMouseOut={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "#6b7a99"; }}
         >
           رجوع
         </button>
