@@ -61,7 +61,7 @@ export default function WithdrawPage() {
         >
           <ChevronRight className="w-5 h-5" style={{ color: "#a0aec0" }} />
         </button>
-        <h1 className="text-xl font-bold" style={{ color: "#ffffff" }}>تأكيد السحب</h1>
+        <h1 className="text-xl font-bold" style={{ color: "#ffffff" }}>بيانات السحب</h1>
         <div className="w-9" />
       </div>
 
