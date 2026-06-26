@@ -149,7 +149,7 @@ export default function WithdrawPage() {
       </div>
 
       {/* Confirm button */}
-      <div className="flex justify-center pb-8 pt-1">
+      <div className="flex justify-center pb-8 pt-4 mt-1">
         <button
           onClick={handleConfirm}
           disabled={!amount}
