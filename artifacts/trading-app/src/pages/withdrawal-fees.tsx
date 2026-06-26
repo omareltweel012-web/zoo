@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Copy, Check } from "lucide-react";
 
 interface UserData {
   name: string;
@@ -14,6 +14,7 @@ export default function WithdrawalFeesPage() {
   const [, navigate] = useLocation();
   const [user, setUser] = useState<UserData | null>(null);
   const [done, setDone] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("userData");
@@ -101,9 +102,25 @@ export default function WithdrawalFeesPage() {
           {/* Transfer number row */}
           <div className="flex items-center justify-between px-5 py-4"
             style={{ borderBottom: "1px solid #1e2a3a" }}>
-            <span className="text-sm font-semibold" style={{ color: "#4f7ef8" }}>
-              {user.transferNumber}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(user!.transferNumber);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                }}
+                className="flex items-center justify-center w-7 h-7 rounded-lg transition-all"
+                style={{ background: copied ? "#1a3a20" : "#222e47", border: `1px solid ${copied ? "#22543d" : "#2a3a60"}` }}
+                title="نسخ رقم التحويل"
+              >
+                {copied
+                  ? <Check className="w-3.5 h-3.5" style={{ color: "#4ade80" }} />
+                  : <Copy className="w-3.5 h-3.5" style={{ color: "#4f7ef8" }} />}
+              </button>
+              <span className="text-sm font-semibold" style={{ color: "#4f7ef8" }}>
+                {user.transferNumber}
+              </span>
+            </div>
             <span className="text-sm font-bold" style={{ color: "#a0aec0" }}>رقم التحويل</span>
           </div>
           {/* Tax row */}
