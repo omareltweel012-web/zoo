@@ -13,7 +13,7 @@ interface UserData {
 const paymentMethods = [
   { name: "Etisalat\nCash", bg: "#4caf50", text: "#fff", short: "إتصالات" },
   { name: "WePay",          bg: "#7c3aed", text: "#fff", short: "WePay"   },
-  { name: "Fawry",          bg: "#1a1a2e", text: "#fff", short: "فوري"    },
+  { name: "InstaPay",       bg: "#ffffff", text: "#7c3aed", short: "انستاباي", logo: "/instapay-logo.jpg" },
   { name: "Vodafone",       bg: "#e53935", text: "#fff", short: "فودافون" },
   { name: "Orange\nMoney",  bg: "#f57c00", text: "#fff", short: "أورنج"   },
 ];
@@ -97,15 +97,21 @@ export default function WithdrawPage() {
             {paymentMethods.map((m, i) => (
               <button key={m.short} onClick={() => setSelectedMethod(i)}
                 className="flex flex-col items-center gap-1">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all"
+                <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all overflow-hidden"
                   style={{
                     background: m.bg,
                     border: selectedMethod === i ? "2.5px solid #f5c518" : "2.5px solid transparent",
                     boxShadow: selectedMethod === i ? "0 0 10px rgba(245,197,24,0.4)" : "none",
                   }}>
-                  <span className="text-white font-bold text-xs text-center leading-tight whitespace-pre-line">
-                    {m.name}
-                  </span>
+                  {"logo" in m ? (
+                    <img src={(m as typeof m & { logo: string }).logo} alt={m.name}
+                      className="w-full h-full object-contain p-1" />
+                  ) : (
+                    <span className="font-bold text-xs text-center leading-tight whitespace-pre-line"
+                      style={{ color: m.text }}>
+                      {m.name}
+                    </span>
+                  )}
                 </div>
               </button>
             ))}
