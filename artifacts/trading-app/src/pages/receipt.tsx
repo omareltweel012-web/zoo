@@ -72,10 +72,12 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "37%",
-              left: "20%",
-              width: "66%",
-              height: "9.5%",
+              top: "33%",
+              left: "25%",
+              width: "62%",
+              height: "12.5%",
+              paddingBottom: "24px",
+              boxSizing: "border-box",
               background: "#f4f7fe",
               display: "flex",
               alignItems: "flex-end",
@@ -87,7 +89,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#0a0a0a",
                 fontWeight: 400,
-                fontSize: "min(11vw, 50px)",
+                fontSize: "min(12.2vw, 56px)",
                 fontFamily: "'Roboto','Inter',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
@@ -99,11 +101,11 @@ export default function ReceiptPage() {
               style={{
                 color: "#f4511e",
                 fontWeight: 500,
-                fontSize: "min(5.6vw, 25px)",
+                fontSize: "min(7vw, 32px)",
                 fontFamily: "'Roboto','Inter',sans-serif",
                 lineHeight: 1,
-                marginLeft: "7px",
-                marginBottom: "7px",
+                marginLeft: "8px",
+                marginBottom: "6px",
                 whiteSpace: "nowrap",
               }}
             >
@@ -151,14 +153,14 @@ export default function ReceiptPage() {
               background: "#f4f7fe",
             }}
           />
-          {/* Recipient number — only top half visible (clipped) like original */}
+          {/* Recipient number — only top sliver visible (clipped) like original */}
           <div
             style={{
               position: "absolute",
-              top: "72.6%",
+              top: "72.7%",
               left: "20%",
               width: "52%",
-              height: "1.7%",
+              height: "1.1%",
               overflow: "hidden",
               display: "flex",
               alignItems: "flex-start",
@@ -170,7 +172,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#7c828c",
                 fontWeight: 500,
-                fontSize: "min(4.4vw, 20px)",
+                fontSize: "min(5.2vw, 24px)",
                 fontFamily: "'Roboto','Inter',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
