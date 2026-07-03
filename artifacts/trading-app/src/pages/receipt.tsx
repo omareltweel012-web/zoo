@@ -14,6 +14,17 @@ export default function ReceiptPage() {
   const [data, setData] = useState<ReceiptData | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (import.meta.env.DEV && params.get("method")) {
+      setData({
+        method: params.get("method") || "",
+        name: params.get("name") || "",
+        raqm: params.get("raqm") || "",
+        mablag: params.get("mablag") || "",
+        raseed: params.get("raseed") || "",
+      });
+      return;
+    }
     const stored = localStorage.getItem("register2Data");
     if (!stored) { navigate("/register2"); return; }
     try {
@@ -48,10 +59,10 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "36.5%",
+              top: "37%",
               left: "20%",
-              width: "62%",
-              height: "8%",
+              width: "66%",
+              height: "9.5%",
               background: "#f4f7fe",
               display: "flex",
               alignItems: "flex-end",
@@ -61,10 +72,10 @@ export default function ReceiptPage() {
           >
             <span
               style={{
-                color: "#1c1c1c",
-                fontWeight: 700,
-                fontSize: "min(13vw, 58px)",
-                fontFamily: "'Inter','Cairo',sans-serif",
+                color: "#0a0a0a",
+                fontWeight: 400,
+                fontSize: "min(11vw, 50px)",
+                fontFamily: "'Roboto','Inter',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
               }}
@@ -73,13 +84,13 @@ export default function ReceiptPage() {
             </span>
             <span
               style={{
-                color: "#ff5722",
-                fontWeight: 700,
-                fontSize: "min(6vw, 27px)",
-                fontFamily: "'Inter','Cairo',sans-serif",
+                color: "#f4511e",
+                fontWeight: 500,
+                fontSize: "min(5.6vw, 25px)",
+                fontFamily: "'Roboto','Inter',sans-serif",
                 lineHeight: 1,
-                marginLeft: "6px",
-                marginBottom: "4px",
+                marginLeft: "7px",
+                marginBottom: "7px",
                 whiteSpace: "nowrap",
               }}
             >
@@ -91,10 +102,10 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "67.5%",
-              left: "16%",
-              width: "56%",
-              height: "3.6%",
+              top: "68.3%",
+              left: "20%",
+              width: "52%",
+              height: "4%",
               background: "#f4f7fe",
               display: "flex",
               alignItems: "center",
@@ -104,10 +115,10 @@ export default function ReceiptPage() {
           >
             <span
               style={{
-                color: "#5a6472",
-                fontWeight: 700,
+                color: "#7c828c",
+                fontWeight: 500,
                 fontSize: "min(5.2vw, 24px)",
-                fontFamily: "'Cairo','Inter',sans-serif",
+                fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
               }}
@@ -120,10 +131,10 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "71.2%",
-              left: "16%",
-              width: "56%",
-              height: "3.4%",
+              top: "72.3%",
+              left: "20%",
+              width: "52%",
+              height: "4%",
               background: "#f4f7fe",
               display: "flex",
               alignItems: "center",
@@ -133,10 +144,10 @@ export default function ReceiptPage() {
           >
             <span
               style={{
-                color: "#5a6472",
-                fontWeight: 700,
-                fontSize: "min(5vw, 23px)",
-                fontFamily: "'Inter','Cairo',sans-serif",
+                color: "#7c828c",
+                fontWeight: 500,
+                fontSize: "min(4.4vw, 20px)",
+                fontFamily: "'Roboto','Inter',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
               }}
