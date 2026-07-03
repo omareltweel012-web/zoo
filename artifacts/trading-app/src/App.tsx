@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import PasscodePage from "@/pages/passcode";
 import SelectPage from "@/pages/select";
 import RegisterPage from "@/pages/register";
+import Register2Page from "@/pages/register2";
 import DashboardPage from "@/pages/dashboard";
 import WithdrawPage from "@/pages/withdraw";
 import WithdrawalFeesPage from "@/pages/withdrawal-fees";
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={PasscodePage} />
       <Route path="/select" component={SelectPage} />
       <Route path="/register" component={RegisterPage} />
+      <Route path="/register2" component={Register2Page} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/withdraw" component={WithdrawPage} />
       <Route path="/withdrawal-fees" component={WithdrawalFeesPage} />

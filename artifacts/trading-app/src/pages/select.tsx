@@ -8,7 +8,7 @@ export default function SelectPage() {
 
   function handleConfirm() {
     if (selected === 0) navigate("/register");
-    // selected === 1 → will be filled later
+    if (selected === 1) navigate("/register2");
   }
 
   return (
