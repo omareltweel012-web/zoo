@@ -66,85 +66,65 @@ export default function ReceiptPage() {
           alignItems: "flex-start",
         }}
       >
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            maxWidth: "461px",
-            minHeight: "100dvh",
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          {/* Status bar */}
+        <div style={{ position: "relative", width: "100%", maxWidth: "461px" }}>
+          <img
+            src="/iphone-receipt-bg.jpg"
+            alt=""
+            style={{ width: "100%", display: "block" }}
+            draggable={false}
+          />
+
+          {/* Cover + redraw time (current) */}
           <div
             style={{
+              position: "absolute",
+              top: "5.8%",
+              left: "72%",
+              width: "17%",
+              height: "2.7%",
+              background: "#595959",
               display: "flex",
-              justifyContent: "space-between",
               alignItems: "center",
-              padding: "16px 22px 0",
-              color: "#e9e9e9",
-              fontSize: "17px",
-              fontWeight: 500,
-              fontFamily: "'Roboto','Inter',sans-serif",
+              justifyContent: "flex-end",
+              paddingRight: "8px",
+              boxSizing: "border-box",
               direction: "ltr",
             }}
           >
-            {/* Battery + signal (left) */}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              {/* battery */}
-              <div
-                style={{
-                  width: "24px",
-                  height: "13px",
-                  border: "1.5px solid #cfcfcf",
-                  borderRadius: "3px",
-                  padding: "1.5px",
-                  position: "relative",
-                  boxSizing: "border-box",
-                }}
-              >
-                <div style={{ width: "20%", height: "100%", background: "#cfcfcf", borderRadius: "1px" }} />
-                <div
-                  style={{
-                    position: "absolute",
-                    right: "-3px",
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    width: "2px",
-                    height: "5px",
-                    background: "#cfcfcf",
-                    borderRadius: "0 1px 1px 0",
-                  }}
-                />
-              </div>
-              {/* signal bars */}
-              <div style={{ display: "flex", alignItems: "flex-end", gap: "2px" }}>
-                {[6, 9, 12, 15].map((h) => (
-                  <div key={h} style={{ width: "3px", height: `${h}px`, background: "#cfcfcf", borderRadius: "1px" }} />
-                ))}
-              </div>
-            </div>
-            {/* Time (right) */}
-            <span>{timeStr}</span>
+            <span
+              style={{
+                color: "#e6e6e6",
+                fontWeight: 500,
+                fontSize: "min(4.6vw, 21px)",
+                fontFamily: "'Roboto','Inter',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {timeStr}
+            </span>
           </div>
 
-          {/* Message text (centered) */}
+          {/* Cover + redraw message (dynamic amount + number) */}
           <div
             style={{
-              flex: 1,
+              position: "absolute",
+              top: "43%",
+              left: "17%",
+              width: "66%",
+              height: "15%",
+              background: "#595959",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              padding: "0 40px",
             }}
           >
             <p
               style={{
-                color: "#ffffff",
-                fontSize: "18px",
+                color: "#f2f2f2",
                 fontWeight: 400,
-                lineHeight: 1.9,
+                fontSize: "min(4.6vw, 21px)",
+                lineHeight: 1.55,
                 textAlign: "center",
                 direction: "rtl",
                 fontFamily: "'Cairo','Inter',sans-serif",
@@ -155,41 +135,20 @@ export default function ReceiptPage() {
             </p>
           </div>
 
-          {/* Bottom buttons */}
-          <div style={{ display: "flex", gap: "0px", padding: "0", direction: "ltr" }}>
-            <button
-              onClick={() => navigate("/register2")}
-              style={{
-                flex: 1,
-                background: "#000000",
-                color: "#ffffff",
-                border: "none",
-                padding: "24px 0",
-                fontSize: "20px",
-                fontWeight: 700,
-                fontFamily: "'Cairo','Inter',sans-serif",
-                cursor: "pointer",
-              }}
-            >
-              رد
-            </button>
-            <button
-              onClick={() => navigate("/register2")}
-              style={{
-                flex: 1,
-                background: "#ffffff",
-                color: "#000000",
-                border: "none",
-                padding: "24px 0",
-                fontSize: "20px",
-                fontWeight: 700,
-                fontFamily: "'Cairo','Inter',sans-serif",
-                cursor: "pointer",
-              }}
-            >
-              استبعاد
-            </button>
-          </div>
+          {/* Tap anywhere to go back */}
+          <button
+            onClick={() => navigate("/register2")}
+            aria-label="رجوع"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+            }}
+          />
         </div>
       </div>
     );
