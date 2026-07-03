@@ -119,7 +119,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#666666",
                 fontWeight: 700,
-                fontSize: "min(10.3vw, 47px)",
+                fontSize: "min(8.9vw, 41px)",
                 fontFamily: "'Tajawal','Cairo',sans-serif",
                 lineHeight: 1,
                 marginRight: "10px",
@@ -134,15 +134,15 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "41.3%",
-              left: "66%",
-              width: "30%",
+              top: "42%",
+              left: "50%",
+              width: "42%",
               height: "4%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-end",
-              paddingRight: "4px",
+              paddingRight: "30px",
               boxSizing: "border-box",
               direction: "ltr",
             }}
