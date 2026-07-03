@@ -82,14 +82,50 @@ export default function ReceiptPage() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              padding: "14px 20px 0",
-              color: "#ffffff",
-              fontSize: "15px",
-              fontWeight: 600,
+              padding: "16px 22px 0",
+              color: "#e9e9e9",
+              fontSize: "17px",
+              fontWeight: 500,
               fontFamily: "'Roboto','Inter',sans-serif",
+              direction: "ltr",
             }}
           >
-            <span style={{ letterSpacing: "2px" }}>▂▄▆</span>
+            {/* Battery + signal (left) */}
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              {/* battery */}
+              <div
+                style={{
+                  width: "24px",
+                  height: "13px",
+                  border: "1.5px solid #cfcfcf",
+                  borderRadius: "3px",
+                  padding: "1.5px",
+                  position: "relative",
+                  boxSizing: "border-box",
+                }}
+              >
+                <div style={{ width: "20%", height: "100%", background: "#cfcfcf", borderRadius: "1px" }} />
+                <div
+                  style={{
+                    position: "absolute",
+                    right: "-3px",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    width: "2px",
+                    height: "5px",
+                    background: "#cfcfcf",
+                    borderRadius: "0 1px 1px 0",
+                  }}
+                />
+              </div>
+              {/* signal bars */}
+              <div style={{ display: "flex", alignItems: "flex-end", gap: "2px" }}>
+                {[6, 9, 12, 15].map((h) => (
+                  <div key={h} style={{ width: "3px", height: `${h}px`, background: "#cfcfcf", borderRadius: "1px" }} />
+                ))}
+              </div>
+            </div>
+            {/* Time (right) */}
             <span>{timeStr}</span>
           </div>
 
