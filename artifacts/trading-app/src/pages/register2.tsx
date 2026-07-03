@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
 
-const methods = [
+const row1 = [
   { id: "instapay", label: "instapay" },
   { id: "vodafone", label: "vodafone" },
   { id: "messages", label: "messages" },
-  { id: "etslat",   label: "etslat"   },
-  { id: "iphone",   label: "iphone"   },
+];
+const row2 = [
+  { id: "etslat", label: "etslat" },
+  { id: "iphone", label: "iphone" },
 ];
 
 const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean }> = {
@@ -18,7 +19,6 @@ const config: Record<string, { showName: boolean; showRaseed: boolean; showHint:
 };
 
 export default function Register2Page() {
-  const [, navigate] = useLocation();
   const [selected, setSelected] = useState<string>("messages");
   const [name,   setName]   = useState("");
   const [raqm,   setRaqm]   = useState("");
@@ -34,17 +34,32 @@ export default function Register2Page() {
 
   const inputStyle: React.CSSProperties = {
     width: "100%",
-    background: "#8a8a8a",
+    maxWidth: "360px",
+    background: "#9e9e9e",
     border: "none",
     borderRadius: "10px",
     padding: "16px",
-    fontSize: "16px",
-    color: "#ffffff",
+    fontSize: "17px",
+    fontWeight: 700,
+    color: "#000000",
     textAlign: "center",
     outline: "none",
     fontFamily: "'Cairo','Inter',sans-serif",
     direction: "rtl",
   };
+
+  const btnStyle = (isSel: boolean): React.CSSProperties => ({
+    padding: "12px 20px",
+    borderRadius: "10px",
+    border: "none",
+    background: isSel ? "#f44336" : "#9e9e9e",
+    color: "#ffffff",
+    fontSize: "17px",
+    fontWeight: 700,
+    cursor: "pointer",
+    fontFamily: "'Inter','Cairo',sans-serif",
+    transition: "background 0.15s",
+  });
 
   return (
     <div style={{
@@ -53,37 +68,19 @@ export default function Register2Page() {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      direction: "rtl",
+      justifyContent: "center",
       fontFamily: "'Cairo','Inter',sans-serif",
-      padding: "0 24px",
-      paddingTop: "100px",
-      paddingBottom: "40px",
+      padding: "24px",
+      gap: "0px",
     }}>
-
-      {/* Back button */}
-      <button
-        onClick={() => navigate("/select")}
-        style={{
-          position: "absolute",
-          top: "20px",
-          right: "20px",
-          background: "transparent",
-          border: "none",
-          color: "#888",
-          fontSize: "24px",
-          cursor: "pointer",
-        }}
-      >
-        ✕
-      </button>
 
       {/* Name hint */}
       {showHint && (
         <p style={{
           color: "#ffffff",
-          fontSize: "15px",
-          fontWeight: "600",
-          marginBottom: "24px",
+          fontSize: "18px",
+          fontWeight: 700,
+          marginBottom: "28px",
           textAlign: "center",
           direction: "rtl",
         }}>
@@ -92,7 +89,14 @@ export default function Register2Page() {
       )}
 
       {/* Fields */}
-      <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div style={{
+        width: "100%",
+        maxWidth: "360px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "14px",
+        alignItems: "center",
+      }}>
         {showName && (
           <input
             value={name}
@@ -125,57 +129,51 @@ export default function Register2Page() {
         )}
       </div>
 
-      {/* Payment method buttons */}
+      {/* Payment buttons — row 1 */}
       <div style={{
         marginTop: "28px",
         display: "flex",
-        flexWrap: "wrap",
-        gap: "10px",
-        justifyContent: "flex-start",
-        width: "100%",
+        gap: "14px",
+        justifyContent: "center",
+        direction: "ltr",
       }}>
-        {methods.map((m) => {
-          const isSel = selected === m.id;
-          return (
-            <button
-              key={m.id}
-              onClick={() => handleSelect(m.id)}
-              style={{
-                padding: "10px 18px",
-                borderRadius: "8px",
-                border: "none",
-                background: isSel ? "#e53935" : "#3a3a3a",
-                color: "#ffffff",
-                fontSize: "14px",
-                fontWeight: "600",
-                cursor: "pointer",
-                fontFamily: "'Cairo','Inter',sans-serif",
-                transition: "background 0.15s",
-              }}
-            >
-              {m.label}
-            </button>
-          );
-        })}
+        {row1.map((m) => (
+          <button key={m.id} onClick={() => handleSelect(m.id)} style={btnStyle(selected === m.id)}>
+            {m.label}
+          </button>
+        ))}
       </div>
 
-      {/* Spacer */}
-      <div style={{ flex: 1, minHeight: "60px" }} />
+      {/* Payment buttons — row 2 */}
+      <div style={{
+        marginTop: "14px",
+        display: "flex",
+        gap: "14px",
+        justifyContent: "center",
+        direction: "ltr",
+      }}>
+        {row2.map((m) => (
+          <button key={m.id} onClick={() => handleSelect(m.id)} style={btnStyle(selected === m.id)}>
+            {m.label}
+          </button>
+        ))}
+      </div>
 
       {/* Register button */}
       <button
         style={{
-          width: "55%",
+          marginTop: "60px",
+          width: "175px",
           padding: "14px 0",
-          borderRadius: "12px",
+          borderRadius: "10px",
           border: "none",
-          background: "#e53935",
+          background: "#ff4a17",
           color: "#ffffff",
           fontSize: "18px",
-          fontWeight: "700",
+          fontWeight: 700,
           fontFamily: "'Cairo','Inter',sans-serif",
           cursor: "pointer",
-          boxShadow: "0 4px 16px rgba(229,57,53,0.4)",
+          direction: "rtl",
         }}
       >
         تسجيل
