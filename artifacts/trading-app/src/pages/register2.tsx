@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 
 const row1 = [
   { id: "instapay", label: "instapay" },
@@ -19,6 +20,7 @@ const config: Record<string, { showName: boolean; showRaseed: boolean; showHint:
 };
 
 export default function Register2Page() {
+  const [, navigate] = useLocation();
   const [selected, setSelected] = useState<string>("messages");
   const [name,   setName]   = useState("");
   const [raqm,   setRaqm]   = useState("");
@@ -30,6 +32,15 @@ export default function Register2Page() {
   function handleSelect(id: string) {
     setSelected(id);
     setName(""); setRaqm(""); setMablag(""); setRaseed("");
+  }
+
+  function handleSubmit() {
+    if (!raqm.trim() || !mablag.trim()) return;
+    localStorage.setItem(
+      "register2Data",
+      JSON.stringify({ method: selected, name, raqm, mablag, raseed })
+    );
+    navigate("/receipt");
   }
 
   const inputStyle: React.CSSProperties = {
@@ -161,6 +172,7 @@ export default function Register2Page() {
 
       {/* Register button */}
       <button
+        onClick={handleSubmit}
         style={{
           marginTop: "60px",
           width: "175px",
