@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import PasscodePage from "@/pages/passcode";
+import SelectPage from "@/pages/select";
 import RegisterPage from "@/pages/register";
 import DashboardPage from "@/pages/dashboard";
 import WithdrawPage from "@/pages/withdraw";
@@ -15,6 +16,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={PasscodePage} />
+      <Route path="/select" component={SelectPage} />
       <Route path="/register" component={RegisterPage} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/withdraw" component={WithdrawPage} />
