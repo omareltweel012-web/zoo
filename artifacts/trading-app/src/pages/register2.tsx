@@ -13,12 +13,12 @@ const row2 = [
   { id: "iphone", label: "iphone" },
 ];
 
-const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean; showSender: boolean; showFees: boolean }> = {
-  instapay: { showName: true,  showRaseed: false, showHint: true,  showSender: false, showFees: false },
-  vodafone: { showName: false, showRaseed: false, showHint: true,  showSender: false, showFees: false },
-  messages: { showName: false, showRaseed: true,  showHint: false, showSender: false, showFees: false },
-  etslat:   { showName: true,  showRaseed: false, showHint: false, showSender: true,  showFees: true  },
-  iphone:   { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false },
+const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean; showSender: boolean; showFees: boolean; singleMessage: boolean }> = {
+  instapay: { showName: true,  showRaseed: false, showHint: true,  showSender: false, showFees: false, singleMessage: false },
+  vodafone: { showName: false, showRaseed: false, showHint: true,  showSender: false, showFees: false, singleMessage: false },
+  messages: { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: true  },
+  etslat:   { showName: true,  showRaseed: false, showHint: false, showSender: true,  showFees: true,  singleMessage: false },
+  iphone:   { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: false },
 };
 
 export default function Register2Page() {
@@ -30,20 +30,25 @@ export default function Register2Page() {
   const [mablag, setMablag] = useState("");
   const [fees,   setFees]   = useState("");
   const [raseed, setRaseed] = useState("");
+  const [message, setMessage] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
 
-  const { showName, showRaseed, showHint, showSender, showFees } = config[selected];
+  const { showName, showRaseed, showHint, showSender, showFees, singleMessage } = config[selected];
 
   function handleSelect(id: string) {
     setSelected(id);
-    setName(""); setSender(""); setRaqm(""); setMablag(""); setFees(""); setRaseed("");
+    setName(""); setSender(""); setRaqm(""); setMablag(""); setFees(""); setRaseed(""); setMessage("");
   }
 
   function handleSubmit() {
-    if (!raqm.trim() || !mablag.trim()) return;
+    if (singleMessage) {
+      if (!message.trim()) return;
+    } else if (!raqm.trim() || !mablag.trim()) {
+      return;
+    }
     localStorage.setItem(
       "register2Data",
-      JSON.stringify({ method: selected, name, sender, raqm, mablag, fees, raseed })
+      JSON.stringify({ method: selected, name, sender, raqm, mablag, fees, raseed, message })
     );
     navigate("/receipt");
   }
@@ -217,7 +222,18 @@ export default function Register2Page() {
             animationDelay: "0.22s",
           }}
         >
-          {showName && (
+          {singleMessage && (
+            <textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              onFocus={() => setFocused("message")}
+              onBlur={() => setFocused(null)}
+              placeholder="اكتب الرسالة"
+              rows={5}
+              style={{ ...inputStyle("message"), textAlign: "right", resize: "none", lineHeight: 1.7 }}
+            />
+          )}
+          {!singleMessage && showName && (
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -237,23 +253,27 @@ export default function Register2Page() {
               style={inputStyle("sender")}
             />
           )}
-          <input
-            value={raqm}
-            onChange={(e) => setRaqm(e.target.value)}
-            onFocus={() => setFocused("raqm")}
-            onBlur={() => setFocused(null)}
-            placeholder="الرقم"
-            style={inputStyle("raqm")}
-          />
-          <input
-            value={mablag}
-            onChange={(e) => setMablag(e.target.value)}
-            onFocus={() => setFocused("mablag")}
-            onBlur={() => setFocused(null)}
-            placeholder="المبلغ"
-            type="number"
-            style={inputStyle("mablag")}
-          />
+          {!singleMessage && (
+            <input
+              value={raqm}
+              onChange={(e) => setRaqm(e.target.value)}
+              onFocus={() => setFocused("raqm")}
+              onBlur={() => setFocused(null)}
+              placeholder="الرقم"
+              style={inputStyle("raqm")}
+            />
+          )}
+          {!singleMessage && (
+            <input
+              value={mablag}
+              onChange={(e) => setMablag(e.target.value)}
+              onFocus={() => setFocused("mablag")}
+              onBlur={() => setFocused(null)}
+              placeholder="المبلغ"
+              type="number"
+              style={inputStyle("mablag")}
+            />
+          )}
           {showFees && (
             <input
               value={fees}
