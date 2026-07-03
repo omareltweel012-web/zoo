@@ -45,6 +45,15 @@ export default function ReceiptPage() {
       `${now.getDate()} ${AR_MONTHS[now.getMonth()]} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`
     );
   });
+  const [dateStrEn] = useState(() => {
+    const now = new Date();
+    const months = [
+      "January","February","March","April","May","June",
+      "July","August","September","October","November","December",
+    ];
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -70,11 +79,12 @@ export default function ReceiptPage() {
   if (!data) return null;
 
   if (data.method === "etslat") {
+    const totalDeducted = String((parseInt(data.mablag, 10) || 0) + 1);
     return (
       <div
         style={{
           minHeight: "100dvh",
-          background: "#ffffff",
+          background: "#f2f2f2",
           display: "flex",
           justifyContent: "center",
           alignItems: "flex-start",
@@ -82,148 +92,174 @@ export default function ReceiptPage() {
       >
         <div style={{ position: "relative", width: "100%", maxWidth: "461px" }}>
           <img
-            src="/etslat-receipt-bg.jpg"
+            src="/etslat-receipt-en.jpg"
             alt=""
             style={{ width: "100%", display: "block" }}
             draggable={false}
           />
 
-          {/* Cover + redraw amount (dynamic) */}
+          {/* Cover + redraw transfer amount (dynamic) */}
           <div
             style={{
               position: "absolute",
-              top: "19.5%",
-              left: "24%",
-              width: "52%",
-              height: "5.4%",
-              background: "#ffffff",
+              top: "29.6%",
+              left: "10%",
+              width: "80%",
+              height: "4.8%",
+              background: "#f2f2f2",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              direction: "rtl",
+              gap: "8px",
+              direction: "ltr",
             }}
           >
             <span
               style={{
-                color: "#dd0000",
+                color: "#0a0a0a",
                 fontWeight: 700,
-                fontSize: "min(12.3vw, 57px)",
-                fontFamily: "'Tajawal','Cairo',sans-serif",
+                fontSize: "min(7.2vw, 33px)",
+                fontFamily: "'Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
               }}
             >
-              {toArabicDigits(data.mablag)}
+              EGP
             </span>
             <span
               style={{
-                color: "#666666",
+                color: "#0d5e62",
                 fontWeight: 700,
-                fontSize: "min(8.9vw, 41px)",
-                fontFamily: "'Tajawal','Cairo',sans-serif",
+                fontSize: "min(10.8vw, 50px)",
+                fontFamily: "'Roboto',sans-serif",
                 lineHeight: 1,
-                marginRight: "10px",
                 whiteSpace: "nowrap",
               }}
             >
-              جنيه
+              {data.mablag}
             </span>
           </div>
 
-          {/* Cover + redraw recipient number (dynamic) */}
+          {/* Cover + redraw "To" number (dynamic) */}
           <div
             style={{
               position: "absolute",
-              top: "42%",
-              left: "50%",
-              width: "42%",
-              height: "4%",
+              top: "54.6%",
+              left: "18.5%",
+              width: "23%",
+              height: "2.3%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#181818",
+                fontWeight: 700,
+                fontSize: "min(3.3vw, 15px)",
+                fontFamily: "'Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {data.raqm}
+            </span>
+          </div>
+
+          {/* Cover + redraw total amount deducted (dynamic) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "68.9%",
+              left: "55%",
+              width: "35.3%",
+              height: "2.25%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-end",
-              paddingRight: "30px",
-              boxSizing: "border-box",
               direction: "ltr",
             }}
           >
             <span
               style={{
-                color: "#666666",
-                fontWeight: 600,
-                fontSize: "min(4.9vw, 23px)",
-                fontFamily: "'Tajawal','Cairo',sans-serif",
+                color: "#181818",
+                fontWeight: 700,
+                fontSize: "min(3.15vw, 14.5px)",
+                fontFamily: "'Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
               }}
             >
-              {toArabicDigits(data.raqm)}
+              EGP {totalDeducted}
             </span>
           </div>
 
-          {/* Cover + redraw transaction date + time (current) */}
+          {/* Cover + redraw transaction date (current) */}
           <div
             style={{
               position: "absolute",
-              top: "60.5%",
-              left: "6.5%",
-              width: "42%",
-              height: "3.4%",
+              top: "75.5%",
+              left: "40%",
+              width: "50.3%",
+              height: "2.25%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
-              justifyContent: "flex-start",
+              justifyContent: "flex-end",
               direction: "ltr",
             }}
           >
             <span
               style={{
-                color: "#666666",
-                fontWeight: 600,
-                fontSize: "min(5.6vw, 26px)",
-                fontFamily: "'Tajawal','Cairo',sans-serif",
+                color: "#181818",
+                fontWeight: 700,
+                fontSize: "min(3.15vw, 14.5px)",
+                fontFamily: "'Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
-                direction: "rtl",
               }}
             >
-              {dateStrAr}
+              {dateStrEn}
             </span>
           </div>
 
-          {/* Cover + redraw reference number (random) */}
+          {/* Cover + redraw transaction ID (random) */}
           <div
             style={{
               position: "absolute",
-              top: "66.4%",
-              left: "6.5%",
-              width: "34%",
-              height: "3.4%",
+              top: "79.4%",
+              left: "55%",
+              width: "35.3%",
+              height: "2.25%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
-              justifyContent: "flex-start",
+              justifyContent: "flex-end",
               direction: "ltr",
             }}
           >
             <span
               style={{
-                color: "#666666",
-                fontWeight: 600,
-                fontSize: "min(4.2vw, 20px)",
-                fontFamily: "'Tajawal','Cairo',sans-serif",
+                color: "#181818",
+                fontWeight: 700,
+                fontSize: "min(3.15vw, 14.5px)",
+                fontFamily: "'Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
               }}
             >
-              {toArabicDigits(refNo.slice(0, 11))}
+              {"0" + refNo.slice(0, 11)}
             </span>
           </div>
 
           {/* Tap anywhere to go back */}
           <button
             onClick={() => navigate("/register2")}
-            aria-label="رجوع"
+            aria-label="Back"
             style={{
               position: "absolute",
               inset: 0,
