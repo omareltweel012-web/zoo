@@ -212,8 +212,8 @@ export default function ReceiptPage() {
             style={{
               position: "absolute",
               top: "57.1%",
-              left: "10.5%",
-              width: "52%",
+              left: "18.5%",
+              width: "44%",
               height: "2.3%",
               background: "#ffffff",
               display: "flex",
