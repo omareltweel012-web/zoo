@@ -13,6 +13,19 @@ export default function ReceiptPage() {
   const [, navigate] = useLocation();
   const [data, setData] = useState<ReceiptData | null>(null);
 
+  const [refNo] = useState(() =>
+    Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join("")
+  );
+  const [dateStr] = useState(() => {
+    const now = new Date();
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    let h = now.getHours();
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} ${pad(h)}:${pad(now.getMinutes())} ${ampm}`;
+  });
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (import.meta.env.DEV && params.get("method")) {
@@ -127,7 +140,7 @@ export default function ReceiptPage() {
             </span>
           </div>
 
-          {/* Cover + redraw recipient number */}
+          {/* Cover original recipient number area */}
           <div
             style={{
               position: "absolute",
@@ -136,8 +149,19 @@ export default function ReceiptPage() {
               width: "52%",
               height: "4%",
               background: "#f4f7fe",
+            }}
+          />
+          {/* Recipient number — only top half visible (clipped) like original */}
+          <div
+            style={{
+              position: "absolute",
+              top: "72.6%",
+              left: "20%",
+              width: "52%",
+              height: "1.7%",
+              overflow: "hidden",
               display: "flex",
-              alignItems: "center",
+              alignItems: "flex-start",
               justifyContent: "flex-end",
               direction: "ltr",
             }}
@@ -153,6 +177,68 @@ export default function ReceiptPage() {
               }}
             >
               {data.raqm}
+            </span>
+          </div>
+
+          {/* Cover + redraw Reference number (random) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "75.4%",
+              left: "52%",
+              width: "44%",
+              height: "3%",
+              background: "#f4f7fe",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              paddingRight: "13px",
+              boxSizing: "border-box",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#2e333b",
+                fontWeight: 500,
+                fontSize: "min(4.2vw, 19px)",
+                fontFamily: "'Roboto','Inter',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {refNo}
+            </span>
+          </div>
+
+          {/* Cover + redraw Date + time (current) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "80.4%",
+              left: "42%",
+              width: "54%",
+              height: "3%",
+              background: "#f4f7fe",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              paddingRight: "13px",
+              boxSizing: "border-box",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#2e333b",
+                fontWeight: 500,
+                fontSize: "min(4.2vw, 19px)",
+                fontFamily: "'Roboto','Inter',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {dateStr}
             </span>
           </div>
 
