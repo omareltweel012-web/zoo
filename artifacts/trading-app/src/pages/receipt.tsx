@@ -25,6 +25,145 @@ export default function ReceiptPage() {
 
   if (!data) return null;
 
+  if (data.method === "instapay") {
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          background: "#f4f7fe",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "flex-start",
+        }}
+      >
+        <div style={{ position: "relative", width: "100%", maxWidth: "461px" }}>
+          <img
+            src="/instapay-receipt-bg.jpg"
+            alt=""
+            style={{ width: "100%", display: "block" }}
+            draggable={false}
+          />
+
+          {/* Cover + redraw amount */}
+          <div
+            style={{
+              position: "absolute",
+              top: "36.5%",
+              left: "20%",
+              width: "62%",
+              height: "8%",
+              background: "#f4f7fe",
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "flex-start",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#1c1c1c",
+                fontWeight: 700,
+                fontSize: "min(13vw, 58px)",
+                fontFamily: "'Inter','Cairo',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {data.mablag}
+            </span>
+            <span
+              style={{
+                color: "#ff5722",
+                fontWeight: 700,
+                fontSize: "min(6vw, 27px)",
+                fontFamily: "'Inter','Cairo',sans-serif",
+                lineHeight: 1,
+                marginLeft: "6px",
+                marginBottom: "4px",
+                whiteSpace: "nowrap",
+              }}
+            >
+              EGP
+            </span>
+          </div>
+
+          {/* Cover + redraw recipient name */}
+          <div
+            style={{
+              position: "absolute",
+              top: "67.5%",
+              left: "16%",
+              width: "56%",
+              height: "3.6%",
+              background: "#f4f7fe",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              direction: "rtl",
+            }}
+          >
+            <span
+              style={{
+                color: "#5a6472",
+                fontWeight: 700,
+                fontSize: "min(5.2vw, 24px)",
+                fontFamily: "'Cairo','Inter',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {data.name}
+            </span>
+          </div>
+
+          {/* Cover + redraw recipient number */}
+          <div
+            style={{
+              position: "absolute",
+              top: "71.2%",
+              left: "16%",
+              width: "56%",
+              height: "3.4%",
+              background: "#f4f7fe",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#5a6472",
+                fontWeight: 700,
+                fontSize: "min(5vw, 23px)",
+                fontFamily: "'Inter','Cairo',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {data.raqm}
+            </span>
+          </div>
+
+          {/* Tap anywhere to go back */}
+          <button
+            onClick={() => navigate("/register2")}
+            aria-label="رجوع"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       style={{
