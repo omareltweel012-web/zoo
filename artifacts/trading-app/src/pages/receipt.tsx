@@ -88,45 +88,14 @@ export default function ReceiptPage() {
             draggable={false}
           />
 
-          {/* Cover + redraw status-bar time (current) */}
-          <div
-            style={{
-              position: "absolute",
-              top: "1.6%",
-              left: "84%",
-              width: "13%",
-              height: "2.6%",
-              background: "#595959",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              paddingRight: "6px",
-              boxSizing: "border-box",
-              direction: "ltr",
-            }}
-          >
-            <span
-              style={{
-                color: "#eeeeee",
-                fontWeight: 500,
-                fontSize: "min(3.6vw, 17px)",
-                fontFamily: "'Cairo','Roboto',sans-serif",
-                lineHeight: 1,
-                whiteSpace: "nowrap",
-              }}
-            >
-              {toArabicDigits(timeStr)}
-            </span>
-          </div>
-
           {/* Cover + redraw amount (dynamic) */}
           <div
             style={{
               position: "absolute",
-              top: "22%",
-              left: "25%",
-              width: "50%",
-              height: "4.8%",
+              top: "19.5%",
+              left: "24%",
+              width: "52%",
+              height: "5.4%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
@@ -138,7 +107,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#dd0000",
                 fontWeight: 700,
-                fontSize: "min(9.5vw, 44px)",
+                fontSize: "min(12.3vw, 57px)",
                 fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
@@ -150,10 +119,10 @@ export default function ReceiptPage() {
               style={{
                 color: "#666666",
                 fontWeight: 700,
-                fontSize: "min(7.2vw, 33px)",
+                fontSize: "min(10.3vw, 47px)",
                 fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
-                marginRight: "8px",
+                marginRight: "10px",
                 whiteSpace: "nowrap",
               }}
             >
@@ -165,14 +134,16 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "42.3%",
+              top: "41.3%",
               left: "66%",
-              width: "29%",
-              height: "4.5%",
+              width: "30%",
+              height: "4%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-end",
+              paddingRight: "4px",
+              boxSizing: "border-box",
               direction: "ltr",
             }}
           >
@@ -180,7 +151,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#666666",
                 fontWeight: 600,
-                fontSize: "min(6vw, 28px)",
+                fontSize: "min(4.9vw, 23px)",
                 fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
@@ -194,10 +165,10 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "60%",
+              top: "60.5%",
               left: "6.5%",
               width: "42%",
-              height: "3%",
+              height: "3.4%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
@@ -209,7 +180,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#666666",
                 fontWeight: 600,
-                fontSize: "min(4.4vw, 20px)",
+                fontSize: "min(5.6vw, 26px)",
                 fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
@@ -224,10 +195,10 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "65%",
+              top: "66.4%",
               left: "6.5%",
               width: "34%",
-              height: "3%",
+              height: "3.4%",
               background: "#ffffff",
               display: "flex",
               alignItems: "center",
@@ -239,7 +210,7 @@ export default function ReceiptPage() {
               style={{
                 color: "#666666",
                 fontWeight: 600,
-                fontSize: "min(4.4vw, 20px)",
+                fontSize: "min(4.2vw, 20px)",
                 fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
