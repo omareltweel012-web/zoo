@@ -44,7 +44,7 @@ export default function ReceiptPage() {
       >
         {/* Original screenshot as the full screen */}
         <img
-          src="/receipt-bg.jpg"
+          src="/receipt-bg-cropped.jpg"
           alt=""
           style={{ width: "100%", display: "block" }}
           draggable={false}
@@ -54,10 +54,10 @@ export default function ReceiptPage() {
         <div
           style={{
             position: "absolute",
-            top: "46.8%",
+            top: "47.8%",
             left: "6%",
             width: "88%",
-            height: "9%",
+            height: "10%",
             background: "#ffffff",
             display: "flex",
             flexDirection: "column",
@@ -99,10 +99,10 @@ export default function ReceiptPage() {
           aria-label="تم"
           style={{
             position: "absolute",
-            top: "56.4%",
+            top: "58.5%",
             left: "10%",
             width: "80%",
-            height: "6.2%",
+            height: "6.9%",
             background: "transparent",
             border: "none",
             cursor: "pointer",
@@ -115,10 +115,10 @@ export default function ReceiptPage() {
           aria-label="إغلاق"
           style={{
             position: "absolute",
-            top: "26.5%",
+            top: "25.3%",
             left: "9%",
             width: "12%",
-            height: "5%",
+            height: "5.6%",
             background: "transparent",
             border: "none",
             cursor: "pointer",
