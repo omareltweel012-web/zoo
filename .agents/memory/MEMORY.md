@@ -1,0 +1,1 @@
+- [Receipt number font](receipt-fonts.md) — Vodafone/etslat receipt digits are Tajawal (slanted-rhombus zeros), not Cairo.
