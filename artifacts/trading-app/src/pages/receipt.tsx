@@ -25,6 +25,12 @@ export default function ReceiptPage() {
     const pad = (n: number) => String(n).padStart(2, "0");
     return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} ${pad(h)}:${pad(now.getMinutes())} ${ampm}`;
   });
+  const [timeStr] = useState(() => {
+    const now = new Date();
+    let h = now.getHours();
+    h = h % 12 || 12;
+    return `${h}:${String(now.getMinutes()).padStart(2, "0")}`;
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -48,6 +54,110 @@ export default function ReceiptPage() {
   }, [navigate]);
 
   if (!data) return null;
+
+  if (data.method === "iphone") {
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          background: "#595959",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "flex-start",
+        }}
+      >
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            maxWidth: "461px",
+            minHeight: "100dvh",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          {/* Status bar */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              padding: "14px 20px 0",
+              color: "#ffffff",
+              fontSize: "15px",
+              fontWeight: 600,
+              fontFamily: "'Roboto','Inter',sans-serif",
+            }}
+          >
+            <span style={{ letterSpacing: "2px" }}>▂▄▆</span>
+            <span>{timeStr}</span>
+          </div>
+
+          {/* Message text (centered) */}
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 40px",
+            }}
+          >
+            <p
+              style={{
+                color: "#ffffff",
+                fontSize: "18px",
+                fontWeight: 400,
+                lineHeight: 1.9,
+                textAlign: "center",
+                direction: "rtl",
+                fontFamily: "'Cairo','Inter',sans-serif",
+                margin: 0,
+              }}
+            >
+              تم تحويل{data.mablag}جنيه لرقم{data.raqm}مصاريف الخدمة 1 جنيه . اطلب #9* و 0: المزيد
+            </p>
+          </div>
+
+          {/* Bottom buttons */}
+          <div style={{ display: "flex", gap: "0px", padding: "0", direction: "ltr" }}>
+            <button
+              onClick={() => navigate("/register2")}
+              style={{
+                flex: 1,
+                background: "#000000",
+                color: "#ffffff",
+                border: "none",
+                padding: "24px 0",
+                fontSize: "20px",
+                fontWeight: 700,
+                fontFamily: "'Cairo','Inter',sans-serif",
+                cursor: "pointer",
+              }}
+            >
+              رد
+            </button>
+            <button
+              onClick={() => navigate("/register2")}
+              style={{
+                flex: 1,
+                background: "#ffffff",
+                color: "#000000",
+                border: "none",
+                padding: "24px 0",
+                fontSize: "20px",
+                fontWeight: 700,
+                fontFamily: "'Cairo','Inter',sans-serif",
+                cursor: "pointer",
+              }}
+            >
+              استبعاد
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (data.method === "instapay") {
     return (
