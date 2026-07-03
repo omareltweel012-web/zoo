@@ -9,6 +9,13 @@ interface ReceiptData {
   raseed: string;
 }
 
+const AR_MONTHS = [
+  "يناير","فبراير","مارس","أبريل","مايو","يونيو",
+  "يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر",
+];
+const toArabicDigits = (s: string) =>
+  s.replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+
 export default function ReceiptPage() {
   const [, navigate] = useLocation();
   const [data, setData] = useState<ReceiptData | null>(null);
@@ -30,6 +37,13 @@ export default function ReceiptPage() {
     let h = now.getHours();
     h = h % 12 || 12;
     return `${h}:${String(now.getMinutes()).padStart(2, "0")}`;
+  });
+  const [dateStrAr] = useState(() => {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return toArabicDigits(
+      `${now.getDate()} ${AR_MONTHS[now.getMonth()]} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`
+    );
   });
 
   useEffect(() => {
@@ -54,6 +68,205 @@ export default function ReceiptPage() {
   }, [navigate]);
 
   if (!data) return null;
+
+  if (data.method === "etslat") {
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          background: "#ffffff",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "flex-start",
+        }}
+      >
+        <div style={{ position: "relative", width: "100%", maxWidth: "461px" }}>
+          <img
+            src="/etslat-receipt-bg.jpg"
+            alt=""
+            style={{ width: "100%", display: "block" }}
+            draggable={false}
+          />
+
+          {/* Cover + redraw status-bar time (current) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "1.6%",
+              left: "84%",
+              width: "13%",
+              height: "2.6%",
+              background: "#595959",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              paddingRight: "6px",
+              boxSizing: "border-box",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#eeeeee",
+                fontWeight: 500,
+                fontSize: "min(3.6vw, 17px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {toArabicDigits(timeStr)}
+            </span>
+          </div>
+
+          {/* Cover + redraw amount (dynamic) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "22%",
+              left: "25%",
+              width: "50%",
+              height: "4.8%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              direction: "rtl",
+            }}
+          >
+            <span
+              style={{
+                color: "#dd0000",
+                fontWeight: 700,
+                fontSize: "min(9.5vw, 44px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {toArabicDigits(data.mablag)}
+            </span>
+            <span
+              style={{
+                color: "#666666",
+                fontWeight: 700,
+                fontSize: "min(7.2vw, 33px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                marginRight: "8px",
+                whiteSpace: "nowrap",
+              }}
+            >
+              جنيه
+            </span>
+          </div>
+
+          {/* Cover + redraw recipient number (dynamic) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "42.3%",
+              left: "66%",
+              width: "29%",
+              height: "4.5%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#666666",
+                fontWeight: 600,
+                fontSize: "min(6vw, 28px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {toArabicDigits(data.raqm)}
+            </span>
+          </div>
+
+          {/* Cover + redraw transaction date + time (current) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "60%",
+              left: "6.5%",
+              width: "42%",
+              height: "3%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#666666",
+                fontWeight: 600,
+                fontSize: "min(4.4vw, 20px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                direction: "rtl",
+              }}
+            >
+              {dateStrAr}
+            </span>
+          </div>
+
+          {/* Cover + redraw reference number (random) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "65%",
+              left: "6.5%",
+              width: "34%",
+              height: "3%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#666666",
+                fontWeight: 600,
+                fontSize: "min(4.4vw, 20px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {toArabicDigits(refNo.slice(0, 11))}
+            </span>
+          </div>
+
+          {/* Tap anywhere to go back */}
+          <button
+            onClick={() => navigate("/register2")}
+            aria-label="رجوع"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (data.method === "iphone") {
     return (
