@@ -164,7 +164,7 @@ export default function ReceiptPage() {
               overflow: "hidden",
               display: "flex",
               alignItems: "flex-start",
-              justifyContent: "flex-end",
+              justifyContent: "flex-start",
               direction: "ltr",
             }}
           >
