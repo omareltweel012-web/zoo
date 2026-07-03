@@ -225,8 +225,8 @@ export default function ReceiptPage() {
             <span
               style={{
                 color: "#6b6b6b",
-                fontWeight: 700,
-                fontSize: "min(3.3vw, 15px)",
+                fontWeight: 500,
+                fontSize: "min(3.1vw, 14px)",
                 fontFamily: "'Cairo','Roboto',sans-serif",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
