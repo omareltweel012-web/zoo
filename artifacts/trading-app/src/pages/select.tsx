@@ -1,192 +1,281 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight, Wallet, Plus } from "lucide-react";
+import { ChevronRight, ReceiptText, Landmark } from "lucide-react";
+import AnimatedBackground from "../components/AnimatedBackground";
+
+const services = [
+  {
+    id: 0,
+    title: "ايصالات التحويل",
+    desc: "إنشاء إيصالات التحويل",
+    Icon: ReceiptText,
+    route: "/register2",
+    accent: "#f5c518",
+    glow: "rgba(245,197,24,0.28)",
+  },
+  {
+    id: 1,
+    title: "الضريبة",
+    desc: "إدارة بيانات الضريبة",
+    Icon: Landmark,
+    route: "/register",
+    accent: "#ff7a45",
+    glow: "rgba(255,122,69,0.28)",
+  },
+];
 
 export default function SelectPage() {
   const [, navigate] = useLocation();
   const [selected, setSelected] = useState<number | null>(null);
 
   function handleConfirm() {
-    if (selected === 0) navigate("/register");
-    if (selected === 1) navigate("/register2");
+    const svc = services.find((s) => s.id === selected);
+    if (svc) navigate(svc.route);
   }
 
   return (
     <div
       style={{
+        position: "relative",
         minHeight: "100dvh",
-        background: "#0d1117",
+        background: "#05060c",
         display: "flex",
         flexDirection: "column",
         direction: "rtl",
         fontFamily: "'Cairo', 'Inter', sans-serif",
+        overflow: "hidden",
       }}
     >
+      <AnimatedBackground />
+
       {/* Header */}
       <div
         className="flex items-center justify-between px-4 py-4"
-        style={{ borderBottom: "1px solid #1e2a3a" }}
+        style={{ position: "relative", zIndex: 1 }}
       >
         <button
           onClick={() => navigate(-1 as never)}
-          className="w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}
+          className="w-10 h-10 rounded-2xl flex items-center justify-center"
+          style={{
+            background: "rgba(255,255,255,0.05)",
+            border: "1px solid rgba(255,255,255,0.10)",
+            backdropFilter: "blur(6px)",
+          }}
         >
-          <ChevronRight className="w-5 h-5" style={{ color: "#a0aec0" }} />
+          <ChevronRight className="w-5 h-5" style={{ color: "#cbd5e1" }} />
         </button>
-        <h1 className="text-xl font-bold" style={{ color: "#ffffff" }}>
-          اختر الخدمة
-        </h1>
-        <div className="w-9" />
+        <div className="w-10" />
       </div>
 
       {/* Content */}
-      <div className="flex-1 flex flex-col px-4 pt-8 pb-6 gap-6">
-        {/* Subtitle */}
-        <p style={{ color: "#6b7a99", fontSize: "14px", textAlign: "center" }}>
-          اختر الخدمة التي تريد الوصول إليها
-        </p>
-
-        {/* Two cards row */}
-        <div className="flex gap-4">
-          {/* Card 1 — existing app */}
-          <button
-            onClick={() => setSelected(0)}
-            className="flex-1 flex flex-col items-center justify-center gap-3 rounded-2xl py-8 transition-all"
+      <div
+        className="flex-1 flex flex-col px-5 pb-7"
+        style={{ position: "relative", zIndex: 1 }}
+      >
+        {/* Hero title */}
+        <div className="flex flex-col items-center text-center mt-6 mb-9">
+          <div
+            className="fade-up anim-float"
             style={{
-              background: selected === 0 ? "rgba(245,197,24,0.08)" : "#161d2e",
-              border: selected === 0
-                ? "2px solid #f5c518"
-                : "2px solid #1e2a3a",
-              boxShadow: selected === 0
-                ? "0 0 18px rgba(245,197,24,0.15)"
-                : "none",
-              cursor: "pointer",
+              position: "relative",
+              width: "88px",
+              height: "88px",
+              borderRadius: "26px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background:
+                "linear-gradient(145deg, rgba(245,197,24,0.18), rgba(124,77,255,0.12))",
+              border: "1px solid rgba(245,197,24,0.35)",
+              marginBottom: "22px",
             }}
           >
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center"
+            <span
+              className="anim-ring"
               style={{
-                background: selected === 0
-                  ? "rgba(245,197,24,0.15)"
-                  : "rgba(79,126,248,0.12)",
+                position: "absolute",
+                inset: 0,
+                borderRadius: "26px",
+                border: "1px solid rgba(245,197,24,0.5)",
               }}
-            >
-              <Wallet
-                className="w-7 h-7"
-                style={{ color: selected === 0 ? "#f5c518" : "#4f7ef8" }}
-              />
-            </div>
-            <div style={{ textAlign: "center" }}>
-              <p
-                className="font-bold text-sm"
-                style={{ color: selected === 0 ? "#f5c518" : "#ffffff" }}
-              >
-                المحفظة
-              </p>
-              <p
-                className="text-xs mt-1"
-                style={{ color: "#6b7a99" }}
-              >
-                السحب والإيداع
-              </p>
-            </div>
-            {selected === 0 && (
-              <div
-                className="w-5 h-5 rounded-full flex items-center justify-center"
-                style={{ background: "#f5c518" }}
-              >
-                <span style={{ color: "#0d1117", fontSize: "11px", fontWeight: "bold" }}>✓</span>
-              </div>
-            )}
-          </button>
+            />
+            <ReceiptText className="w-10 h-10" style={{ color: "#f5c518" }} />
+          </div>
 
-          {/* Card 2 — placeholder */}
-          <button
-            onClick={() => setSelected(1)}
-            className="flex-1 flex flex-col items-center justify-center gap-3 rounded-2xl py-8 transition-all"
+          <h1
+            className="fade-up anim-shimmer"
             style={{
-              background: selected === 1 ? "rgba(245,197,24,0.08)" : "#161d2e",
-              border: selected === 1
-                ? "2px solid #f5c518"
-                : "2px solid #1e2a3a",
-              boxShadow: selected === 1
-                ? "0 0 18px rgba(245,197,24,0.15)"
-                : "none",
-              cursor: "pointer",
+              fontSize: "30px",
+              fontWeight: 800,
+              lineHeight: 1.3,
+              backgroundImage:
+                "linear-gradient(90deg,#f5c518,#ffffff,#ff7a45,#f5c518)",
+              backgroundSize: "200% auto",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              animationDelay: "0.05s",
             }}
           >
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center"
-              style={{
-                background: selected === 1
-                  ? "rgba(245,197,24,0.15)"
-                  : "rgba(79,126,248,0.12)",
-              }}
-            >
-              <Plus
-                className="w-7 h-7"
-                style={{ color: selected === 1 ? "#f5c518" : "#4f7ef8" }}
-              />
-            </div>
-            <div style={{ textAlign: "center" }}>
-              <p
-                className="font-bold text-sm"
-                style={{ color: selected === 1 ? "#f5c518" : "#ffffff" }}
-              >
-                قريباً
-              </p>
-              <p
-                className="text-xs mt-1"
-                style={{ color: "#6b7a99" }}
-              >
-                خدمة جديدة
-              </p>
-            </div>
-            {selected === 1 && (
-              <div
-                className="w-5 h-5 rounded-full flex items-center justify-center"
-                style={{ background: "#f5c518" }}
-              >
-                <span style={{ color: "#0d1117", fontSize: "11px", fontWeight: "bold" }}>✓</span>
-              </div>
-            )}
-          </button>
+            اختر الخدمة
+          </h1>
+          <p
+            className="fade-up"
+            style={{
+              color: "#8a97b1",
+              fontSize: "14px",
+              marginTop: "8px",
+              animationDelay: "0.15s",
+            }}
+          >
+            اختر الخدمة التي تريد الوصول إليها
+          </p>
         </div>
 
-        {/* Info card */}
+        {/* Two service cards */}
+        <div className="flex gap-4">
+          {services.map((svc, i) => {
+            const isSel = selected === svc.id;
+            const { Icon } = svc;
+            return (
+              <button
+                key={svc.id}
+                onClick={() => setSelected(svc.id)}
+                className="fade-up flex-1 flex flex-col items-center justify-center gap-4 rounded-3xl py-9 px-3 transition-all"
+                style={{
+                  position: "relative",
+                  background: isSel
+                    ? `linear-gradient(160deg, ${svc.glow}, rgba(255,255,255,0.02))`
+                    : "rgba(255,255,255,0.035)",
+                  border: isSel
+                    ? `1.5px solid ${svc.accent}`
+                    : "1.5px solid rgba(255,255,255,0.09)",
+                  boxShadow: isSel
+                    ? `0 0 36px ${svc.glow}, inset 0 0 24px rgba(255,255,255,0.03)`
+                    : "0 10px 30px rgba(0,0,0,0.4)",
+                  backdropFilter: "blur(10px)",
+                  cursor: "pointer",
+                  animationDelay: `${0.25 + i * 0.1}s`,
+                  transform: isSel ? "translateY(-4px)" : "none",
+                }}
+              >
+                <div
+                  className={isSel ? "anim-float" : ""}
+                  style={{
+                    position: "relative",
+                    width: "60px",
+                    height: "60px",
+                    borderRadius: "20px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: isSel
+                      ? `${svc.accent}22`
+                      : "rgba(255,255,255,0.05)",
+                    border: `1px solid ${isSel ? svc.accent + "66" : "rgba(255,255,255,0.08)"}`,
+                  }}
+                >
+                  <Icon
+                    className="w-8 h-8"
+                    style={{ color: isSel ? svc.accent : "#c7d0e0" }}
+                  />
+                </div>
+                <p
+                  className="font-bold"
+                  style={{
+                    color: isSel ? svc.accent : "#ffffff",
+                    fontSize: "16px",
+                    textAlign: "center",
+                  }}
+                >
+                  {svc.title}
+                </p>
+                <p
+                  style={{
+                    color: "#8a97b1",
+                    fontSize: "12px",
+                    textAlign: "center",
+                    marginTop: "-6px",
+                  }}
+                >
+                  {svc.desc}
+                </p>
+
+                {isSel && (
+                  <div
+                    className="w-6 h-6 rounded-full flex items-center justify-center"
+                    style={{
+                      position: "absolute",
+                      top: "12px",
+                      left: "12px",
+                      background: svc.accent,
+                      boxShadow: `0 0 14px ${svc.glow}`,
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: "#05060c",
+                        fontSize: "13px",
+                        fontWeight: 800,
+                      }}
+                    >
+                      ✓
+                    </span>
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Info strip */}
         <div
-          className="rounded-2xl px-4 py-4"
-          style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}
+          className="fade-up rounded-2xl px-4 py-4 mt-6"
+          style={{
+            background: "rgba(255,255,255,0.035)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            backdropFilter: "blur(8px)",
+            animationDelay: "0.45s",
+          }}
         >
-          <p style={{ color: "#a0aec0", fontSize: "13px", textAlign: "center", lineHeight: "1.7" }}>
+          <p
+            style={{
+              color: "#a9b4cc",
+              fontSize: "13px",
+              textAlign: "center",
+              lineHeight: 1.8,
+            }}
+          >
             {selected === null
               ? "اختر إحدى الخدمات المتاحة للمتابعة"
               : selected === 0
-              ? "ستنتقل إلى شاشة الدخول للمحفظة"
-              : "هذه الخدمة ستكون متاحة قريباً"}
+              ? "ستنتقل إلى شاشة إنشاء إيصالات التحويل"
+              : "ستنتقل إلى شاشة بيانات الضريبة"}
           </p>
         </div>
 
         <div className="flex-1" />
 
         {/* Confirm button */}
-        <div className="flex justify-center">
+        <div className="flex justify-center mt-6">
           <button
             onClick={handleConfirm}
             disabled={selected === null}
-            className="rounded-xl font-bold text-sm transition-all"
+            className={selected !== null ? "anim-pulseglow" : ""}
             style={{
-              background: selected !== null ? "#f5c518" : "#1e2a3a",
-              color: selected !== null ? "#0d1117" : "#3a4a6a",
-              border: "none",
-              boxShadow:
+              background:
                 selected !== null
-                  ? "0 4px 14px rgba(245,197,24,0.25)"
-                  : "none",
+                  ? "linear-gradient(90deg,#f5c518,#ff9a3d)"
+                  : "rgba(255,255,255,0.06)",
+              color: selected !== null ? "#05060c" : "#4a5568",
+              border: "none",
+              borderRadius: "16px",
               cursor: selected !== null ? "pointer" : "not-allowed",
-              width: "50%",
-              padding: "12px 0",
+              width: "70%",
+              padding: "15px 0",
+              fontSize: "16px",
+              fontWeight: 800,
+              letterSpacing: "0.3px",
             }}
           >
             تأكيد
