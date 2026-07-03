@@ -11,6 +11,7 @@ const row1 = [
 const row2 = [
   { id: "etslat", label: "etslat" },
   { id: "iphone", label: "iphone" },
+  { id: "new", label: "new" },
 ];
 
 const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean; showSender: boolean; showFees: boolean; singleMessage: boolean }> = {
@@ -19,6 +20,7 @@ const config: Record<string, { showName: boolean; showRaseed: boolean; showHint:
   messages: { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: true  },
   etslat:   { showName: true,  showRaseed: false, showHint: false, showSender: true,  showFees: true,  singleMessage: false },
   iphone:   { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: false },
+  new:      { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: true  },
 };
 
 export default function Register2Page() {
