@@ -11,34 +11,36 @@ const row2 = [
   { id: "iphone", label: "iphone" },
 ];
 
-const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean }> = {
-  instapay: { showName: true,  showRaseed: false, showHint: true  },
-  vodafone: { showName: false, showRaseed: false, showHint: true  },
-  messages: { showName: false, showRaseed: true,  showHint: false },
-  etslat:   { showName: false, showRaseed: false, showHint: false },
-  iphone:   { showName: false, showRaseed: false, showHint: false },
+const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean; showSender: boolean; showFees: boolean }> = {
+  instapay: { showName: true,  showRaseed: false, showHint: true,  showSender: false, showFees: false },
+  vodafone: { showName: false, showRaseed: false, showHint: true,  showSender: false, showFees: false },
+  messages: { showName: false, showRaseed: true,  showHint: false, showSender: false, showFees: false },
+  etslat:   { showName: true,  showRaseed: false, showHint: false, showSender: true,  showFees: true  },
+  iphone:   { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false },
 };
 
 export default function Register2Page() {
   const [, navigate] = useLocation();
   const [selected, setSelected] = useState<string>("messages");
   const [name,   setName]   = useState("");
+  const [sender, setSender] = useState("");
   const [raqm,   setRaqm]   = useState("");
   const [mablag, setMablag] = useState("");
+  const [fees,   setFees]   = useState("");
   const [raseed, setRaseed] = useState("");
 
-  const { showName, showRaseed, showHint } = config[selected];
+  const { showName, showRaseed, showHint, showSender, showFees } = config[selected];
 
   function handleSelect(id: string) {
     setSelected(id);
-    setName(""); setRaqm(""); setMablag(""); setRaseed("");
+    setName(""); setSender(""); setRaqm(""); setMablag(""); setFees(""); setRaseed("");
   }
 
   function handleSubmit() {
     if (!raqm.trim() || !mablag.trim()) return;
     localStorage.setItem(
       "register2Data",
-      JSON.stringify({ method: selected, name, raqm, mablag, raseed })
+      JSON.stringify({ method: selected, name, sender, raqm, mablag, fees, raseed })
     );
     navigate("/receipt");
   }
@@ -116,6 +118,14 @@ export default function Register2Page() {
             style={inputStyle}
           />
         )}
+        {showSender && (
+          <input
+            value={sender}
+            onChange={(e) => setSender(e.target.value)}
+            placeholder="رقم المرسل"
+            style={inputStyle}
+          />
+        )}
         <input
           value={raqm}
           onChange={(e) => setRaqm(e.target.value)}
@@ -129,6 +139,15 @@ export default function Register2Page() {
           type="number"
           style={inputStyle}
         />
+        {showFees && (
+          <input
+            value={fees}
+            onChange={(e) => setFees(e.target.value)}
+            placeholder="الرسوم"
+            type="number"
+            style={inputStyle}
+          />
+        )}
         {showRaseed && (
           <input
             value={raseed}

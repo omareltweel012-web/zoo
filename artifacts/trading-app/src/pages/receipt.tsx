@@ -4,8 +4,10 @@ import { useLocation } from "wouter";
 interface ReceiptData {
   method: string;
   name: string;
+  sender: string;
   raqm: string;
   mablag: string;
+  fees: string;
   raseed: string;
 }
 
@@ -61,8 +63,10 @@ export default function ReceiptPage() {
       setData({
         method: params.get("method") || "",
         name: params.get("name") || "",
+        sender: params.get("sender") || "",
         raqm: params.get("raqm") || "",
         mablag: params.get("mablag") || "",
+        fees: params.get("fees") || "",
         raseed: params.get("raseed") || "",
       });
       return;
@@ -79,7 +83,12 @@ export default function ReceiptPage() {
   if (!data) return null;
 
   if (data.method === "etslat") {
-    const totalDeducted = String((parseInt(data.mablag, 10) || 0) + 1);
+    const senderNo = data.sender?.trim() || "01010963679";
+    const feesVal = data.fees?.trim() || "1";
+    const recipName = data.name?.trim() || "وفدیه ******* ع*** م*** ع*******";
+    const totalDeducted = String(
+      (parseInt(data.mablag, 10) || 0) + (parseInt(feesVal, 10) || 0)
+    );
     return (
       <div
         style={{
@@ -140,6 +149,35 @@ export default function ReceiptPage() {
             </span>
           </div>
 
+          {/* Cover + redraw "From" number (dynamic) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "44.8%",
+              left: "18.5%",
+              width: "23%",
+              height: "2.3%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#181818",
+                fontWeight: 700,
+                fontSize: "min(3.3vw, 15px)",
+                fontFamily: "'Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {senderNo}
+            </span>
+          </div>
+
           {/* Cover + redraw "To" number (dynamic) */}
           <div
             style={{
@@ -166,6 +204,65 @@ export default function ReceiptPage() {
               }}
             >
               {data.raqm}
+            </span>
+          </div>
+
+          {/* Cover + redraw recipient name (dynamic) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "57.1%",
+              left: "10.5%",
+              width: "52%",
+              height: "2.3%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#6b6b6b",
+                fontWeight: 700,
+                fontSize: "min(3.3vw, 15px)",
+                fontFamily: "'Cairo','Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                direction: "rtl",
+              }}
+            >
+              {recipName}
+            </span>
+          </div>
+
+          {/* Cover + redraw fees (dynamic) */}
+          <div
+            style={{
+              position: "absolute",
+              top: "65%",
+              left: "55%",
+              width: "35.3%",
+              height: "2.25%",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              direction: "ltr",
+            }}
+          >
+            <span
+              style={{
+                color: "#181818",
+                fontWeight: 700,
+                fontSize: "min(3.15vw, 14.5px)",
+                fontFamily: "'Roboto',sans-serif",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              EGP {feesVal}
             </span>
           </div>
 
