@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { ShieldCheck } from "lucide-react";
+import { ChevronRight, Landmark } from "lucide-react";
+import AnimatedBackground from "../components/AnimatedBackground";
 
 export default function RegisterPage() {
   const [, navigate] = useLocation();
@@ -32,27 +33,122 @@ export default function RegisterPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4"
-      style={{ background: "#0d1117" }}>
+    <div
+      style={{
+        position: "relative",
+        minHeight: "100dvh",
+        background: "#05060c",
+        display: "flex",
+        flexDirection: "column",
+        fontFamily: "'Cairo','Inter',sans-serif",
+        overflow: "hidden",
+        direction: "rtl",
+      }}
+    >
+      <AnimatedBackground />
 
-      {/* Shield icon — same yellow as dashboard withdraw button */}
-      <div className="flex flex-col items-center mb-7">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-          style={{ background: "#1c2333", border: "1.5px solid #f5c518" }}>
-          <ShieldCheck className="w-8 h-8" style={{ color: "#f5c518" }} />
-        </div>
-        <h1 className="text-2xl font-bold" style={{ color: "#ffffff" }}>تسجيل البيانات</h1>
-        <p className="text-sm mt-1" style={{ color: "#6b7a99" }}>قم بإدخال بياناتك للمتابعة بأمان</p>
+      {/* Header */}
+      <div
+        className="flex items-center justify-between px-4 py-4"
+        style={{ position: "relative", zIndex: 1 }}
+      >
+        <button
+          onClick={() => navigate(-1 as never)}
+          className="w-10 h-10 rounded-2xl flex items-center justify-center"
+          style={{
+            background: "rgba(255,255,255,0.05)",
+            border: "1px solid rgba(255,255,255,0.10)",
+            backdropFilter: "blur(6px)",
+          }}
+        >
+          <ChevronRight className="w-5 h-5" style={{ color: "#cbd5e1" }} />
+        </button>
+        <div className="w-10" />
       </div>
 
-      {/* Card */}
-      <div className="w-full max-w-sm rounded-2xl p-5"
-        style={{ background: "#161d2e", border: "1px solid #1e2a3a" }}>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {/* Content */}
+      <div
+        className="flex-1 flex flex-col items-center px-6 pb-10"
+        style={{ position: "relative", zIndex: 1, overflowY: "auto" }}
+      >
+        {/* Title block */}
+        <div className="flex flex-col items-center text-center mt-2 mb-8">
+          <div
+            className="fade-up anim-float"
+            style={{
+              position: "relative",
+              width: "76px",
+              height: "76px",
+              borderRadius: "22px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background:
+                "linear-gradient(145deg, rgba(255,122,69,0.18), rgba(124,77,255,0.12))",
+              border: "1px solid rgba(255,122,69,0.35)",
+              marginBottom: "18px",
+            }}
+          >
+            <span
+              className="anim-ring"
+              style={{
+                position: "absolute",
+                inset: 0,
+                borderRadius: "22px",
+                border: "1px solid rgba(255,122,69,0.5)",
+              }}
+            />
+            <Landmark className="w-9 h-9" style={{ color: "#ff7a45" }} />
+          </div>
+
+          <h1
+            className="fade-up anim-shimmer"
+            style={{
+              fontSize: "27px",
+              fontWeight: 800,
+              lineHeight: 1.3,
+              backgroundImage:
+                "linear-gradient(90deg,#ff7a45,#ffffff,#f5c518,#ff7a45)",
+              backgroundSize: "200% auto",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+            }}
+          >
+            الضريبة
+          </h1>
+          <p
+            className="fade-up"
+            style={{
+              color: "#8a97b1",
+              fontSize: "13px",
+              marginTop: "8px",
+              animationDelay: "0.12s",
+            }}
+          >
+            قم بإدخال بياناتك للمتابعة بأمان
+          </p>
+        </div>
+
+        {/* Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="fade-up"
+          style={{
+            width: "100%",
+            maxWidth: "360px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "14px",
+            animationDelay: "0.2s",
+          }}
+        >
           {fields.map((field) => (
             <div key={field.name} className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-right"
-                style={{ color: "#a0aec0" }}>
+              <label
+                className="text-sm font-medium text-right"
+                style={{ color: "#a9b4cc" }}
+              >
                 {field.label}
               </label>
               <input
@@ -65,44 +161,54 @@ export default function RegisterPage() {
                 required={field.name !== "tax"}
                 onFocus={() => setFocused(field.name)}
                 onBlur={() => setFocused(null)}
-                className="w-full rounded-xl px-4 py-3 text-right outline-none transition-all"
+                className="w-full rounded-2xl px-4 py-3 text-right outline-none transition-all"
                 style={{
-                  background: "#0d1117",
-                  border: focused === field.name
-                    ? "1.5px solid #4f7ef8"
-                    : "1.5px solid #1e2a3a",
-                  color: "#e2e8f0",
-                  boxShadow: focused === field.name
-                    ? "0 0 0 3px rgba(79,126,248,0.10)"
-                    : "none",
+                  background: "rgba(255,255,255,0.05)",
+                  border:
+                    focused === field.name
+                      ? "1.5px solid #ff7a45"
+                      : "1.5px solid rgba(255,255,255,0.12)",
+                  color: "#ffffff",
+                  boxShadow:
+                    focused === field.name
+                      ? "0 0 0 4px rgba(255,122,69,0.12)"
+                      : "none",
+                  backdropFilter: "blur(8px)",
                 }}
               />
             </div>
           ))}
 
-          {/* Register button — yellow like dashboard */}
+          {/* Register button */}
           <button
             type="submit"
-            className="w-full font-bold text-lg py-3.5 rounded-2xl mt-1 transition-all"
+            className="anim-pulseglow w-full font-bold text-lg py-3.5 rounded-2xl mt-2"
             style={{
-              background: "#f5c518",
-              color: "#0d1117",
+              background: "linear-gradient(90deg,#f5c518,#ff9a3d)",
+              color: "#05060c",
               border: "none",
-              boxShadow: "0 4px 18px rgba(245,197,24,0.25)",
+              cursor: "pointer",
             }}
-            onMouseOver={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#e0b200"; }}
-            onMouseOut={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#f5c518"; }}
           >
             تسجيل
           </button>
         </form>
-      </div>
 
-      {/* Dots indicator */}
-      <div className="flex justify-center gap-1.5 mt-5">
-        <span className="w-2 h-2 rounded-full" style={{ background: "#f5c518" }}></span>
-        <span className="w-2 h-2 rounded-full" style={{ background: "#1e2a3a" }}></span>
-        <span className="w-2 h-2 rounded-full" style={{ background: "#1e2a3a" }}></span>
+        {/* Dots indicator */}
+        <div className="flex justify-center gap-1.5 mt-6">
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ background: "#ff7a45" }}
+          />
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ background: "rgba(255,255,255,0.18)" }}
+          />
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ background: "rgba(255,255,255,0.18)" }}
+          />
+        </div>
       </div>
     </div>
   );
