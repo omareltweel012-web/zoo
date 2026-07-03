@@ -7,7 +7,7 @@ export default function SelectPage() {
   const [selected, setSelected] = useState<number | null>(null);
 
   function handleConfirm() {
-    if (selected === 0) navigate("/");
+    if (selected === 0) navigate("/register");
     // selected === 1 → will be filled later
   }
 

@@ -13,7 +13,7 @@ export default function PasscodePage() {
   useEffect(() => {
     if (input.length === 4) {
       if (input === CORRECT) {
-        setTimeout(() => setLocation("/register"), 200);
+        setTimeout(() => setLocation("/select"), 200);
       } else {
         setShake(true);
         setError(true);
