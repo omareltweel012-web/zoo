@@ -78,7 +78,7 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "5.8%",
+              top: "2.3%",
               left: "72%",
               width: "17%",
               height: "2.7%",
@@ -109,7 +109,7 @@ export default function ReceiptPage() {
           <div
             style={{
               position: "absolute",
-              top: "43%",
+              top: "45.2%",
               left: "17%",
               width: "66%",
               height: "15%",
