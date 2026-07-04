@@ -6,26 +6,22 @@ import AnimatedBackground from "../components/AnimatedBackground";
 const row1 = [
   { id: "instapay", label: "instapay" },
   { id: "vodafone", label: "vodafone" },
-  { id: "messages", label: "messages" },
 ];
 const row2 = [
   { id: "etslat", label: "etslat" },
   { id: "iphone", label: "iphone" },
-  { id: "new", label: "new" },
 ];
 
 const config: Record<string, { showName: boolean; showRaseed: boolean; showHint: boolean; showSender: boolean; showFees: boolean; singleMessage: boolean }> = {
   instapay: { showName: true,  showRaseed: false, showHint: true,  showSender: false, showFees: false, singleMessage: false },
   vodafone: { showName: false, showRaseed: false, showHint: true,  showSender: false, showFees: false, singleMessage: false },
-  messages: { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: true  },
   etslat:   { showName: true,  showRaseed: false, showHint: false, showSender: true,  showFees: true,  singleMessage: false },
   iphone:   { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: false },
-  new:      { showName: false, showRaseed: false, showHint: false, showSender: false, showFees: false, singleMessage: true  },
 };
 
 export default function Register2Page() {
   const [, navigate] = useLocation();
-  const [selected, setSelected] = useState<string>("messages");
+  const [selected, setSelected] = useState<string>("instapay");
   const [name,   setName]   = useState("");
   const [sender, setSender] = useState("");
   const [raqm,   setRaqm]   = useState("");
