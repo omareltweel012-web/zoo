@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight, ReceiptText, Landmark } from "lucide-react";
+import { ChevronRight, ReceiptText, Landmark, Gamepad2 } from "lucide-react";
 import AnimatedBackground from "../components/AnimatedBackground";
 
 const services = [
@@ -21,6 +21,15 @@ const services = [
     route: "/register",
     accent: "#ff7a45",
     glow: "rgba(255,122,69,0.28)",
+  },
+  {
+    id: 2,
+    title: "شحن برامج والعاب",
+    desc: "شحن الألعاب والبرامج",
+    Icon: Gamepad2,
+    route: "/recharge",
+    accent: "#7c4dff",
+    glow: "rgba(124,77,255,0.28)",
   },
 ];
 
@@ -132,8 +141,8 @@ export default function SelectPage() {
           </p>
         </div>
 
-        {/* Two service cards */}
-        <div className="flex gap-4">
+        {/* Service cards */}
+        <div className="grid grid-cols-2 gap-4">
           {services.map((svc, i) => {
             const isSel = selected === svc.id;
             const { Icon } = svc;
@@ -141,7 +150,7 @@ export default function SelectPage() {
               <button
                 key={svc.id}
                 onClick={() => setSelected(svc.id)}
-                className="fade-up flex-1 flex flex-col items-center justify-center gap-4 rounded-3xl py-9 px-3 transition-all"
+                className="fade-up flex flex-col items-center justify-center gap-4 rounded-3xl py-9 px-3 transition-all"
                 style={{
                   position: "relative",
                   background: isSel
@@ -250,7 +259,9 @@ export default function SelectPage() {
               ? "اختر إحدى الخدمات المتاحة للمتابعة"
               : selected === 0
               ? "ستنتقل إلى شاشة إنشاء إيصالات التحويل"
-              : "ستنتقل إلى شاشة بيانات الضريبة"}
+              : selected === 1
+              ? "ستنتقل إلى شاشة بيانات الضريبة"
+              : "ستنتقل إلى شاشة شحن البرامج والألعاب"}
           </p>
         </div>
 

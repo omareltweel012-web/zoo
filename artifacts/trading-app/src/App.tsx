@@ -7,6 +7,7 @@ import PasscodePage from "@/pages/passcode";
 import SelectPage from "@/pages/select";
 import RegisterPage from "@/pages/register";
 import Register2Page from "@/pages/register2";
+import RechargePage from "@/pages/recharge";
 import ReceiptPage from "@/pages/receipt";
 import DashboardPage from "@/pages/dashboard";
 import WithdrawPage from "@/pages/withdraw";
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/select" component={SelectPage} />
       <Route path="/register" component={RegisterPage} />
       <Route path="/register2" component={Register2Page} />
+      <Route path="/recharge" component={RechargePage} />
       <Route path="/receipt" component={ReceiptPage} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/withdraw" component={WithdrawPage} />
