@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Lock } from "lucide-react";
 
-const CORRECT = "0000";
+const DEFAULT_PASSCODE = "0000";
 
 export default function PasscodePage() {
   const [, setLocation] = useLocation();
@@ -12,7 +12,9 @@ export default function PasscodePage() {
 
   useEffect(() => {
     if (input.length === 4) {
-      if (input === CORRECT) {
+      const stored = localStorage.getItem("appPasscode");
+      const correct = stored && /^\d{4}$/.test(stored) ? stored : DEFAULT_PASSCODE;
+      if (input === correct) {
         setTimeout(() => setLocation("/select"), 200);
       } else {
         setShake(true);

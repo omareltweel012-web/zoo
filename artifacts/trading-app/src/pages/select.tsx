@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight, ReceiptText, Landmark, Gamepad2 } from "lucide-react";
+import { ChevronRight, ReceiptText, Landmark, Gamepad2, KeyRound } from "lucide-react";
 import AnimatedBackground from "../components/AnimatedBackground";
 
 const services = [
@@ -73,7 +73,17 @@ export default function SelectPage() {
         >
           <ChevronRight className="w-5 h-5" style={{ color: "#cbd5e1" }} />
         </button>
-        <div className="w-10" />
+        <button
+          onClick={() => navigate("/change-passcode")}
+          className="w-10 h-10 rounded-2xl flex items-center justify-center"
+          style={{
+            background: "rgba(255,255,255,0.05)",
+            border: "1px solid rgba(255,255,255,0.10)",
+            backdropFilter: "blur(6px)",
+          }}
+        >
+          <KeyRound className="w-5 h-5" style={{ color: "#f5c518" }} />
+        </button>
       </div>
 
       {/* Content */}
