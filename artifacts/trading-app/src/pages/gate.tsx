@@ -13,7 +13,7 @@ export default function GatePage() {
   function handleSubmit() {
     const correct = localStorage.getItem("appOuterPassword") || DEFAULT_OUTER;
     if (input === correct) {
-      setLocation("/passcode");
+      setLocation("/change-passcode");
     } else {
       setError(true);
     }

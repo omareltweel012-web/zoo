@@ -20,12 +20,12 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={GatePage} />
-      <Route path="/passcode" component={PasscodePage} />
+      <Route path="/" component={PasscodePage} />
       <Route path="/select" component={SelectPage} />
       <Route path="/register" component={RegisterPage} />
       <Route path="/register2" component={Register2Page} />
       <Route path="/recharge" component={RechargePage} />
+      <Route path="/admin" component={GatePage} />
       <Route path="/change-passcode" component={ChangePasscodePage} />
       <Route path="/receipt" component={ReceiptPage} />
       <Route path="/dashboard" component={DashboardPage} />

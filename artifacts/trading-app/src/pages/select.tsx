@@ -74,7 +74,7 @@ export default function SelectPage() {
           <ChevronRight className="w-5 h-5" style={{ color: "#cbd5e1" }} />
         </button>
         <button
-          onClick={() => navigate("/change-passcode")}
+          onClick={() => navigate("/admin")}
           className="w-10 h-10 rounded-2xl flex items-center justify-center"
           style={{
             background: "rgba(255,255,255,0.05)",
