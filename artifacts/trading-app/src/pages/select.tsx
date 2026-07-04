@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { ChevronRight, ReceiptText, Landmark, Gamepad2, KeyRound } from "lucide-react";
+import { ChevronRight, ReceiptText, Landmark, KeyRound } from "lucide-react";
 import AnimatedBackground from "../components/AnimatedBackground";
 
 const services = [
@@ -21,15 +21,6 @@ const services = [
     route: "/register",
     accent: "#ff7a45",
     glow: "rgba(255,122,69,0.28)",
-  },
-  {
-    id: 2,
-    title: "شحن برامج والعاب",
-    desc: "شحن الألعاب والبرامج",
-    Icon: Gamepad2,
-    route: "/recharge",
-    accent: "#7c4dff",
-    glow: "rgba(124,77,255,0.28)",
   },
 ];
 
@@ -269,9 +260,7 @@ export default function SelectPage() {
               ? "اختر إحدى الخدمات المتاحة للمتابعة"
               : selected === 0
               ? "ستنتقل إلى شاشة إنشاء إيصالات التحويل"
-              : selected === 1
-              ? "ستنتقل إلى شاشة بيانات الضريبة"
-              : "ستنتقل إلى شاشة شحن البرامج والألعاب"}
+              : "ستنتقل إلى شاشة بيانات الضريبة"}
           </p>
         </div>
 
